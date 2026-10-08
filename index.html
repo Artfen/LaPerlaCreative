@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LaPerla Creative | Creative &amp; Technology Studio</title>
+  <meta name="description" content="LaPerla Creative is a founder-led creative and technology studio from Royan, France. Brand identity, websites, apps, 3D and strategy from one accountable team.">
+  <meta name="theme-color" content="#081B29">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LaPerla Creative | Designed to stand out. Built to perform.">
+  <meta property="og:description" content="A founder-led creative and technology studio. Brand identity, websites, apps, 3D and strategy from one accountable team.">
+  <!-- TODO: make this an absolute URL (https://your-domain/assets/og.jpg) once the domain is live -->
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,100..900;1,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <noscript><style>.loader{display:none}</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- One full-screen WebGL pass: the pearl, the wave field, the tide line and the deep-sea panel. -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <svg class="loader__mark" viewBox="0 0 120 120" width="88" height="88">
+        <circle class="loader__orbit" cx="60" cy="60" r="54" pathLength="1"/>
+        <circle class="loader__pearl" cx="60" cy="60" r="20"/>
+      </svg>
+      <p class="loader__word">LaPerla <em>Creative</em></p>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="LaPerla Creative, back to top">
+        <svg class="brand__mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+          <defs>
+            <radialGradient id="pearlGrad" cx="38%" cy="34%" r="70%">
+              <stop offset="0" stop-color="#FFFFFF"/>
+              <stop offset=".55" stop-color="#EBE0CF"/>
+              <stop offset="1" stop-color="#9C9186"/>
+            </radialGradient>
+          </defs>
+          <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+          <circle cx="20" cy="20" r="10" fill="url(#pearlGrad)"/>
+          <circle cx="38.5" cy="20" r="2" fill="#7CC4C0"/>
+        </svg>
+        <span class="brand__word">LaPerla <em>Creative</em></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#practices">Practices</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#founders">Founders</a></li>
+        </ul>
+      </nav>
+      <div class="nav__end">
+        <a class="btn btn--nav magnetic" href="#contact">Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        <button class="nav__burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <ul>
+      <li><a href="#studio">Studio</a></li>
+      <li><a href="#practices">Practices</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#founders">Founders</a></li>
+      <li><a href="#contact"><em>Start a project</em></a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO ======================================================= -->
+    <section class="hero" id="top">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Creative &amp; technology studio</p>
+          <h1 class="hero__title">
+            <span class="line"><span>Designed to stand out.</span></span>
+            <span class="line"><em>Built to perform.</em></span>
+          </h1>
+          <p class="hero__sub">Brand identity, websites, apps and 3D, designed and engineered by one founder&#8209;led team.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--pearl magnetic" href="#contact">Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="link-under" href="#studio">Explore the studio</a>
+          </div>
+        </div>
+        <div class="hero__stage">
+          <div class="pearl-anchor" id="anchor-hero" data-lines="1" data-linestart="0.36" data-rings="0.4" data-amp="1"><span class="css-pearl"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO ================================================== -->
+    <section class="manifesto" id="studio">
+      <div class="wrap manifesto__grid">
+        <p class="manifesto__text" data-scrub-words><em>One studio. From idea to impact.</em> We bring exceptional design, custom engineering and strategic thinking together to build complete digital experiences for ambitious businesses, from the first sketch to the live product and everything after.</p>
+        <div class="manifesto__pearl">
+          <div class="pearl-anchor" id="anchor-manifesto" data-mobile-hidden data-lines="0.55" data-linestart="0.5" data-rings="0" data-amp="0.8"><span class="css-pearl"></span></div>
+        </div>
+        <dl class="stats">
+          <div class="stat" data-reveal>
+            <dt><span class="stat__num" data-count="2">2</span></dt>
+            <dd>Founders with complementary disciplines</dd>
+          </div>
+          <div class="stat" data-reveal>
+            <dt><span class="stat__num" data-count="3">3</span></dt>
+            <dd>Integrated practices under one roof</dd>
+          </div>
+          <div class="stat" data-reveal>
+            <dt><span class="stat__num" data-count="3">3</span></dt>
+            <dd>Working languages: English, French and Spanish</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ORIGIN ===================================================== -->
+    <section class="origin" id="origin">
+      <div class="origin__inner">
+        <div class="origin__head">
+          <p class="eyebrow">La perle de l&rsquo;Atlantique</p>
+          <h2 data-split>Born from <em>the Atlantic.</em></h2>
+        </div>
+
+        <div class="origin__ring">
+          <svg class="origin__text" viewBox="0 0 400 400" aria-hidden="true">
+            <defs><path id="ringPath" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
+            <text><textPath href="#ringPath" startOffset="0">ROYAN, FRANCE &#160;/&#160; 45.6249&#176; N &#160;1.0281&#176; W &#160;/&#160; LA PERLE DE L&#8217;ATLANTIQUE &#160;/&#160; MADRID &#160;PARIS &#160;LONDON &#160;NEW YORK &#160;/&#160;</textPath></text>
+          </svg>
+          <div class="pearl-anchor" id="anchor-origin" data-lines="0.42" data-rings="1" data-amp="0.7"><span class="css-pearl"></span></div>
+        </div>
+
+        <div class="origin__body">
+          <p data-reveal>Our name comes from Royan, on France&rsquo;s Atlantic coast, known as <em>la perle de l&rsquo;Atlantique</em>. The pearl stands for value, attention to detail and something genuinely worth discovering.</p>
+          <p class="origin__ambition" data-reveal>A personal origin. A global ambition.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADVANTAGE ================================================== -->
+    <section class="advantage" id="advantage">
+      <div class="advantage__inner">
+        <div class="adv-col adv-col--out">
+          <h2 class="adv-title">Beautiful outside.</h2>
+          <ul class="adv-list">
+            <li>Brand identity</li>
+            <li>Brochures</li>
+            <li>3D visualisation</li>
+            <li>Advertising</li>
+          </ul>
+        </div>
+
+        <div class="adv-stage">
+          <div class="pearl-anchor" id="anchor-advantage" data-lines="0.38" data-rings="0" data-amp="0.6"><span class="css-pearl css-pearl--digital"></span></div>
+        </div>
+
+        <div class="adv-col adv-col--in">
+          <h2 class="adv-title"><em>Brilliant inside.</em></h2>
+          <ul class="adv-list">
+            <li>Website</li>
+            <li>Enquiry pipeline</li>
+            <li>Custom management tools</li>
+          </ul>
+        </div>
+
+        <div class="adv-foot">
+          <p class="adv-body">Launching a luxury property development? Commission the identity, brochures, 3D and advertising alongside the website, enquiry pipeline and management tools. One coordinated team, one accountable partner.</p>
+          <ol class="phases" aria-label="How we work">
+            <li>Strategy</li>
+            <li>Design</li>
+            <li>Build</li>
+            <li>Optimise</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICES ================================================== -->
+    <section class="practices is-ivory" id="practices">
+      <div class="wrap practices__grid">
+        <aside class="practices__nav">
+          <h2 data-split>Three practices. <em>One team.</em></h2>
+          <ol class="pnav">
+            <li class="pnav__item is-active" data-practice="creative">
+              <button type="button" data-goto="panel-lab"><span class="pnav__dot" aria-hidden="true"></span>Creative</button>
+              <div class="pnav__services"><ul>
+                <li>Identity &amp; brand systems</li>
+                <li>Graphic design &amp; campaigns</li>
+                <li>Web and product UI/UX</li>
+                <li>3D rendering &amp; visualisation</li>
+                <li>Marketing assets</li>
+              </ul></div>
+            </li>
+            <li class="pnav__item" data-practice="digital">
+              <button type="button" data-goto="panel-responsive"><span class="pnav__dot" aria-hidden="true"></span>Digital</button>
+              <div class="pnav__services"><ul>
+                <li>Bespoke websites</li>
+                <li>E-commerce experiences</li>
+                <li>Mobile and web applications</li>
+                <li>Backend architecture &amp; APIs</li>
+                <li>Deployment &amp; integrations</li>
+              </ul></div>
+            </li>
+            <li class="pnav__item" data-practice="strategy">
+              <button type="button" data-goto="panel-attention"><span class="pnav__dot" aria-hidden="true"></span>Strategy</button>
+              <div class="pnav__services"><ul>
+                <li>Neuromarketing insights</li>
+                <li>Conversion optimisation</li>
+                <li>Digital product planning</li>
+                <li>User experience strategy</li>
+                <li>Growth and digital consulting</li>
+              </ul></div>
+            </li>
+          </ol>
+        </aside>
+
+        <div class="practices__panels">
+
+          <!-- Creative: real-time 3D -->
+          <article class="panel" id="panel-lab" data-practice="creative">
+            <header class="panel__head" data-reveal>
+              <h3>3D, rendered live.</h3>
+              <p>The pearl you have been following is a real-time render running in your browser. Choose a finish and it changes everywhere on the page.</p>
+            </header>
+            <div class="lab" data-reveal>
+              <div class="lab__frame">
+                <div class="pearl-anchor" id="anchor-lab" data-lines="0.16" data-rings="0" data-amp="0.5"><span class="css-pearl"></span></div>
+                <span class="lab__corner lab__corner--tl" aria-hidden="true"></span>
+                <span class="lab__corner lab__corner--tr" aria-hidden="true"></span>
+                <span class="lab__corner lab__corner--bl" aria-hidden="true"></span>
+                <span class="lab__corner lab__corner--br" aria-hidden="true"></span>
+                <p class="lab__readout" aria-live="polite"><span id="finish-name">Akoya</span><span id="finish-note">Classic white, rose overtone</span></p>
+              </div>
+              <div class="finishes" role="group" aria-label="Pearl finish">
+                <button type="button" class="chip is-on" data-finish="akoya" aria-pressed="true"><span class="swatch" style="--c1:#FFFFFF;--c2:#E9DED2"></span>Akoya</button>
+                <button type="button" class="chip" data-finish="tahiti" aria-pressed="false"><span class="swatch" style="--c1:#5B6B6A;--c2:#141A1E"></span>Tahitian</button>
+                <button type="button" class="chip" data-finish="southsea" aria-pressed="false"><span class="swatch" style="--c1:#F6E2B8;--c2:#B38B4E"></span>South Sea</button>
+                <button type="button" class="chip" data-finish="seaglass" aria-pressed="false"><span class="swatch" style="--c1:#CDEDEA;--c2:#4F9C98"></span>Sea Glass</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Creative: identity system -->
+          <article class="panel" id="panel-identity" data-practice="creative">
+            <header class="panel__head" data-reveal>
+              <h3>Identity systems.</h3>
+              <p>Marks, palettes and type that hold together from a business card to a billboard. This is ours.</p>
+            </header>
+            <div class="identity" data-reveal>
+              <figure class="identity__mark">
+                <svg class="construct" viewBox="0 0 300 300" aria-hidden="true">
+                  <g class="construct__guides">
+                    <line x1="0" y1="150" x2="300" y2="150"/>
+                    <line x1="150" y1="0" x2="150" y2="300"/>
+                    <line x1="44" y1="44" x2="256" y2="256"/>
+                    <line x1="256" y1="44" x2="44" y2="256"/>
+                    <circle cx="150" cy="150" r="118"/>
+                    <circle cx="150" cy="150" r="73"/>
+                    <circle cx="150" cy="150" r="45"/>
+                    <rect x="32" y="32" width="236" height="236"/>
+                  </g>
+                  <g class="construct__mark">
+                    <circle cx="150" cy="150" r="118"/>
+                    <circle class="construct__node" cx="268" cy="150" r="7"/>
+                  </g>
+                </svg>
+                <div class="pearl-anchor identity__pearl" id="anchor-identity" data-lines="0.12" data-rings="0" data-amp="0.4"><span class="css-pearl"></span></div>
+                <figcaption>The mark: a pearl in orbit. Proportions follow a 1 : 1.618 progression.</figcaption>
+              </figure>
+              <div class="identity__side">
+                <ul class="palette" aria-label="Brand palette, click to copy">
+                  <li><button type="button" class="sw" data-hex="#081B29" style="--sw:#081B29"><span class="sw__name">Atlantic Navy</span><span class="sw__hex">#081B29</span></button></li>
+                  <li><button type="button" class="sw" data-hex="#EBE0CF" style="--sw:#EBE0CF"><span class="sw__name">Pearl</span><span class="sw__hex">#EBE0CF</span></button></li>
+                  <li><button type="button" class="sw" data-hex="#7CC4C0" style="--sw:#7CC4C0"><span class="sw__name">Sea Glass</span><span class="sw__hex">#7CC4C0</span></button></li>
+                  <li><button type="button" class="sw" data-hex="#F7F5EF" style="--sw:#F7F5EF"><span class="sw__name">Warm Ivory</span><span class="sw__hex">#F7F5EF</span></button></li>
+                  <li><button type="button" class="sw" data-hex="#B6A389" style="--sw:#B6A389"><span class="sw__name">Sand</span><span class="sw__hex">#B6A389</span></button></li>
+                </ul>
+                <div class="type">
+                  <p class="type__specimen" id="specimen">Perle <em>Aa</em></p>
+                  <label class="type__control" for="wght">
+                    <span>Noto Serif Display</span>
+                    <span class="type__val"><span id="wght-val">300</span> weight</span>
+                  </label>
+                  <input type="range" id="wght" min="100" max="900" step="1" value="300">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Digital: responsive component -->
+          <article class="panel" id="panel-responsive" data-practice="digital">
+            <header class="panel__head" data-reveal>
+              <h3>Interfaces that adapt.</h3>
+              <p>One component, every screen. Drag the handle and watch the layout respond, built with modern container queries.</p>
+            </header>
+            <div class="resizer" data-reveal>
+              <div class="resizer__bar">
+                <span class="resizer__label">Concept component</span>
+                <span class="resizer__size"><span id="rz-px">0</span>px <span id="rz-mode">Desktop</span></span>
+              </div>
+              <div class="resizer__stage">
+                <div class="resizer__frame" id="rz-frame">
+                  <div class="listing">
+                    <div class="listing__inner">
+                      <div class="listing__media" aria-hidden="true">
+                        <span class="listing__sun"></span>
+                        <span class="listing__sea"></span>
+                      </div>
+                      <div class="listing__body">
+                        <p class="listing__kicker">Royan, Charente-Maritime</p>
+                        <h4 class="listing__title">Les Terrasses de Pontaillac</h4>
+                        <p class="listing__desc">Sea-facing residences with private terraces, a short walk from the beach.</p>
+                        <ul class="listing__facts">
+                          <li><i class="ph ph-bed" aria-hidden="true"></i>2 to 4 bedrooms</li>
+                          <li><i class="ph ph-waves" aria-hidden="true"></i>Ocean views</li>
+                          <li><i class="ph ph-sun-horizon" aria-hidden="true"></i>West-facing terraces</li>
+                        </ul>
+                        <button type="button" class="listing__cta" id="listing-cta"><span>Book a viewing</span><i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="resizer__handle" id="rz-handle" role="slider" aria-label="Component width" aria-valuemin="280" aria-valuemax="900" aria-valuenow="900"><span></span></button>
+                </div>
+              </div>
+            </div>
+            <div class="pearl-anchor pearl-anchor--park" data-hidden data-lines="0.12" data-amp="0.4"></div>
+          </article>
+
+          <!-- Digital: live engineering metrics -->
+          <article class="panel" id="panel-metrics" data-practice="digital">
+            <header class="panel__head" data-reveal>
+              <h3>Engineered, not templated.</h3>
+              <p>No page builder, no theme. This site is hand-written HTML, CSS, JavaScript and GLSL. These numbers are measured live, right now, on your device.</p>
+            </header>
+            <div class="metrics" data-reveal>
+              <div class="metric metric--wide">
+                <span class="metric__val"><span id="m-fps">60</span><small>fps</small></span>
+                <span class="metric__label">Frame rate of the 3D scene</span>
+                <svg class="metric__spark" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true"><path id="m-spark" d=""/></svg>
+              </div>
+              <div class="metric">
+                <span class="metric__val"><span id="m-frame">0.0</span><small>ms</small></span>
+                <span class="metric__label">Average frame time</span>
+              </div>
+              <div class="metric">
+                <span class="metric__val"><span id="m-dom">0</span><small>ms</small></span>
+                <span class="metric__label">Page ready on your device</span>
+              </div>
+              <div class="metric">
+                <span class="metric__val" id="m-req">0</span>
+                <span class="metric__label">Files loaded, including fonts</span>
+              </div>
+              <div class="metric">
+                <span class="metric__val" id="m-draw">1</span>
+                <span class="metric__label">Draw call per frame for the whole scene</span>
+              </div>
+              <div class="metric">
+                <span class="metric__val" id="m-glsl">0</span>
+                <span class="metric__label">Lines of shader code behind the pearl</span>
+              </div>
+              <div class="metric">
+                <span class="metric__val" id="m-px">0</span>
+                <span class="metric__label">Pixels shaded every frame</span>
+              </div>
+            </div>
+            <div class="pearl-anchor pearl-anchor--park" data-hidden data-lines="0.12" data-amp="0.4"></div>
+          </article>
+
+          <!-- Strategy: attention -->
+          <article class="panel" id="panel-attention" data-practice="strategy">
+            <header class="panel__head" data-reveal>
+              <h3>Designed for attention.</h3>
+              <p>We apply neuromarketing principles to how people look, feel and decide. Move across the page below to map where your attention goes.</p>
+            </header>
+            <div class="attention" data-reveal>
+              <div class="attention__frame" id="att-frame">
+                <div class="mock" aria-hidden="true">
+                  <div class="mock__nav"><span class="mock__logo"></span><span class="mock__links"><i></i><i></i><i></i></span></div>
+                  <div class="mock__hero">
+                    <div class="mock__copy">
+                      <p class="mock__title" data-fix="1">Sea-view living, five minutes from the beach.</p>
+                      <p class="mock__text" data-fix="3">Twelve residences on the Atlantic coast. Viewings now open.</p>
+                      <span class="mock__btn" data-fix="4">Book a viewing</span>
+                    </div>
+                    <div class="mock__img" data-fix="2"></div>
+                  </div>
+                  <div class="mock__row"><i></i><i></i><i></i></div>
+                </div>
+                <canvas class="attention__heat" id="att-heat"></canvas>
+                <svg class="attention__path" id="att-path" aria-hidden="true"></svg>
+              </div>
+              <div class="attention__bar">
+                <button type="button" class="chip" id="att-gaze" aria-pressed="false"><i class="ph ph-eye" aria-hidden="true"></i>Show the likely gaze path</button>
+                <button type="button" class="chip chip--ghost" id="att-clear"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>Clear</button>
+                <p class="attention__note">Illustrative demo. Client studies use real eye-tracking data and attention models.</p>
+              </div>
+            </div>
+            <div class="pearl-anchor pearl-anchor--park" data-hidden data-lines="0.12" data-amp="0.4"></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO WE SERVE =============================================== -->
+    <section class="serve is-ivory" id="serve">
+      <div class="wrap">
+        <h2 class="serve__title" data-split>Focus creates momentum.</h2>
+        <ol class="serve__list">
+          <li class="serve__row" data-reveal>
+            <h3>Startups &amp; founders</h3>
+            <div class="serve__detail">
+              <p class="serve__shift">From idea to credible first launch.</p>
+              <p>Brand positioning, launch websites, MVPs and product interfaces.</p>
+            </div>
+          </li>
+          <li class="serve__row" data-reveal>
+            <h3>Established SMEs</h3>
+            <div class="serve__detail">
+              <p class="serve__shift">From fragmented suppliers to one partner.</p>
+              <p>Brand refreshes, modern websites, workflow automation and sales tools.</p>
+            </div>
+          </li>
+          <li class="serve__row" data-reveal>
+            <h3>Premium lifestyle &amp; property</h3>
+            <div class="serve__detail">
+              <p class="serve__shift">From beautiful creative to measurable experience.</p>
+              <p>Sophisticated identity, campaigns, visualisation and digital platforms.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="pearl-anchor pearl-anchor--park" id="anchor-serve" data-hidden data-lines="0.14" data-amp="0.4"></div>
+      </div>
+    </section>
+
+    <!-- PROCESS ==================================================== -->
+    <section class="process is-ivory" id="process">
+      <div class="process__pin">
+        <div class="process__track" id="process-track">
+          <div class="process__intro">
+            <h2 data-split>Designed to be <em>lean.</em></h2>
+            <p>A small expert team, a clear delivery process and carefully defined scope. High creative standards, with commercial discipline.</p>
+            <p class="process__guard">Written scope, deposits, revision limits and sign-off at every stage.</p>
+          </div>
+
+          <svg class="process__wave" id="process-wave" aria-hidden="true"><path class="process__wave-bg"/><path class="process__wave-fg"/></svg>
+          <div class="process__traveller pearl-anchor" id="anchor-process" data-lines="0.18" data-amp="0.5"><span class="css-pearl"></span></div>
+
+          <ol class="steps">
+            <li class="step"><span class="step__node"></span><div class="step__body"><h3>Discover</h3><p>Goals, audience, brief and budget.</p></div></li>
+            <li class="step"><span class="step__node"></span><div class="step__body"><h3>Define</h3><p>Proposal, scope and milestones.</p></div></li>
+            <li class="step"><span class="step__node"></span><div class="step__body"><h3>Design</h3><p>Concepts, prototypes and review.</p></div></li>
+            <li class="step"><span class="step__node"></span><div class="step__body"><h3>Build</h3><p>Development, content and integrations.</p></div></li>
+            <li class="step"><span class="step__node"></span><div class="step__body"><h3>Launch</h3><p>Testing, deployment and handover.</p></div></li>
+            <li class="step"><span class="step__node"></span><div class="step__body"><h3>Evolve</h3><p>Maintenance, iteration and growth.</p></div></li>
+          </ol>
+
+          <div class="process__outro">
+            <h3>Relationships, <em>not just projects.</em></h3>
+            <p>After launch we stay on as your creative and technical partner, with monthly retainers for design support, product improvements, maintenance and advice.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDERS =================================================== -->
+    <section class="founders is-ivory" id="founders">
+      <div class="wrap">
+        <h2 class="founders__title" data-split>Different disciplines. <em>One shared standard.</em></h2>
+        <div class="founders__grid">
+          <article class="founder" data-reveal>
+            <!-- TODO: replace .founder__portrait art with a 4:5 portrait of Maria -->
+            <div class="founder__portrait founder__portrait--m" aria-hidden="true"><span>M</span></div>
+            <p class="founder__role">Creative direction</p>
+            <h3 class="founder__name">Maria</h3>
+            <p class="founder__bio">Experienced, multidisciplinary designer across identity, websites, advertising creatives, UI/UX and 3D visualisation. Leads the visual quality of every project.</p>
+            <ul class="tags"><li>Identity</li><li>Web design</li><li>Advertising</li><li>UI/UX</li><li>3D</li></ul>
+          </article>
+          <article class="founder founder--offset" data-reveal>
+            <!-- TODO: replace .founder__portrait art with a 4:5 portrait of Arthur -->
+            <div class="founder__portrait founder__portrait--a" aria-hidden="true"><span>A</span></div>
+            <p class="founder__role">Technology &amp; business</p>
+            <h3 class="founder__name">Arthur</h3>
+            <p class="founder__bio">Technology builder with five years of experience and a business background in neuromarketing. Leads software, delivery, strategy and commercial development.</p>
+            <ul class="tags"><li>Software</li><li>Delivery</li><li>Strategy</li><li>Neuromarketing</li><li>Growth</li></ul>
+          </article>
+        </div>
+        <div class="pearl-anchor pearl-anchor--park pearl-anchor--low" id="anchor-founders" data-hidden data-lines="0.12" data-amp="0.4"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT ==================================================== -->
+    <section class="contact is-ivory" id="contact">
+      <div class="contact__panel" id="contact-panel">
+        <div class="contact__head">
+          <h2 data-split>Made to be noticed. <em>Built to matter.</em></h2>
+          <p class="contact__lead">Tell us about your project. We will come back to you with a clear next step.</p>
+          <a class="contact__email" href="mailto:hello@laperlacreative.com">hello@laperlacreative.com <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <p class="contact__where">Royan, France. Working worldwide in English, French and Spanish.</p>
+        </div>
+
+        <div class="contact__stage">
+          <div class="pearl-anchor" id="anchor-contact" data-lines="0.85" data-rings="0.8" data-amp="0.9"><span class="css-pearl"></span></div>
+        </div>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+              <p class="field__err" id="f-name-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+              <p class="field__err" id="f-email-err" role="alert"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-company">Company <span class="opt">optional</span></label>
+            <input id="f-company" name="company" type="text" autocomplete="organization">
+          </div>
+          <fieldset class="field">
+            <legend>What do you need?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="needs" value="Brand identity"><span>Brand identity</span></label>
+              <label class="chip"><input type="checkbox" name="needs" value="Website"><span>Website</span></label>
+              <label class="chip"><input type="checkbox" name="needs" value="E-commerce"><span>E-commerce</span></label>
+              <label class="chip"><input type="checkbox" name="needs" value="Web or mobile app"><span>Web or mobile app</span></label>
+              <label class="chip"><input type="checkbox" name="needs" value="3D visualisation"><span>3D visualisation</span></label>
+              <label class="chip"><input type="checkbox" name="needs" value="Campaign creative"><span>Campaign creative</span></label>
+              <label class="chip"><input type="checkbox" name="needs" value="Strategy and conversion"><span>Strategy &amp; conversion</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Budget</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="budget" value="Under 5k EUR"><span>Under &euro;5k</span></label>
+              <label class="chip"><input type="radio" name="budget" value="5-12k EUR"><span>&euro;5-12k</span></label>
+              <label class="chip"><input type="radio" name="budget" value="12-35k EUR"><span>&euro;12-35k</span></label>
+              <label class="chip"><input type="radio" name="budget" value="35k+ EUR"><span>&euro;35k+</span></label>
+              <label class="chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="f-msg">Project details</label>
+            <textarea id="f-msg" name="message" rows="3" required></textarea>
+            <p class="field__err" id="f-msg-err" role="alert"></p>
+          </div>
+          <div class="form__end">
+            <button class="btn btn--pearl magnetic" type="submit">Send enquiry <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+            <p class="form__status" id="form-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer is-ivory">
+    <p class="footer__mark" aria-label="LaPerla Creative"><span>LaPerla</span></p>
+    <div class="footer__row">
+      <p>&copy; 2026 LaPerla Creative. Designed and built in-house.</p>
+      <ul class="footer__links">
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#practices">Practices</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="mailto:hello@laperlacreative.com">Email</a></li>
+      </ul>
+      <a class="link-under" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="assets/js/scene.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
