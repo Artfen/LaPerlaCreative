@@ -8,6 +8,8 @@
  *    around the pearl and around the cursor the way water flows around an obstacle.
  *  - A tide line switches the page from Atlantic navy to warm ivory, and a rounded
  *    deep-sea panel is cut back into the ivory for the contact section.
+ *  - The opening: one horizon line draws out from the pearl's position, the pearl is born
+ *    on it with a soft bloom, and the rest of the water unfolds outward around it.
  */
 (function () {
   'use strict';
@@ -41,6 +43,8 @@
     'uniform float uGloss;',
     'uniform vec2  uTilt;',
     'uniform float uThP;        // theme at the pearl centre, computed once per frame in JS',
+    'uniform float uSpread;     // opening: 0 = a single horizon line, 1 = the full band of water',
+    'uniform float uBirth;      // opening: bloom around the pearl as it appears',
     '',
     'const vec3 NAVY  = vec3(0.031, 0.106, 0.161);',
     'const vec3 DEEP  = vec3(0.014, 0.058, 0.094);',
@@ -98,6 +102,8 @@
     '  float glowR = max(R, 1.0) * 2.6;',
     '  float glow = exp(-(dP * dP) / (glowR * glowR)) * step(0.5, R);',
     '  navy += SEA * 0.12 * glow;',
+    '  float bloomR = 60.0 + 340.0 * uBirth;',
+    '  navy += mix(SEA, PEARL, 0.4) * 0.28 * uBirth * exp(-(dP * dP) / (bloomR * bloomR));',
     '  vec3 ivory = IVORY - vec3(0.016, 0.018, 0.022) * (1.0 - vig);',
     '  ivory = mix(ivory, PEARL, 0.22 * glow);',
     '  vec2 sh = (p - (P + vec2(0.0, R * 1.1))) / vec2(R * 0.9 + 1.0, R * 0.14 + 1.0);',
@@ -141,13 +147,15 @@
     '  float ln = 1.0 - smoothstep(0.3 * fw, 1.2 * fw, fd);',
     '  ln *= smoothstep(Rn, Rn * 1.06, rlen);',
     '  ln *= smoothstep(Rm * 0.95, Rm * 1.2, sqrt(rm2));',
-    '  float band = 1.0 - smoothstep(0.16, 0.31, abs(psi));',
+    '  float bandW = mix(0.012, 0.31, uSpread);',
+    '  float band = 1.0 - smoothstep(bandW * 0.52, bandW, abs(psi));',
     '  float hid = hash(id + 11.0);',
     '  float g = fract(x * 0.32 - uTime * (0.035 + 0.05 * hid) + hid * 7.0);',
     '  float glint = smoothstep(0.0, 0.015, g) * (1.0 - smoothstep(0.015, 0.12, g));',
     '  float lineA = ln * band * (0.16 + 0.44 * hid * hid + glint * 0.9);',
     '  float mx = smoothstep(uLineStart - 0.10 * view.x, uLineStart + 0.22 * view.x, p.x);',
-    '  float rev = smoothstep(0.0, 0.12, uLineReveal * 1.15 - p.x / view.x);',
+    '  float reach = uLineReveal * view.x * 1.1;',
+    '  float rev = 1.0 - smoothstep(reach, reach + 70.0, abs(p.x - P.x));',
     '  lineA *= mx * rev * uLines;',
     '  col += mix(SEA, vec3(0.9, 0.98, 0.97), glint * 0.6) * lineA * (1.0 - th);',
     '  col = mix(col, NAVY, clamp(lineA * 0.5, 0.0, 1.0) * th);',
@@ -277,7 +285,7 @@
 
   var UNIFORMS = ['uRes', 'uDpr', 'uTime', 'uPhase', 'uPearl', 'uMouse', 'uMouseR', 'uLines', 'uLineStart',
     'uLineReveal', 'uAmp', 'uRings', 'uDigital', 'uShore', 'uBox', 'uBoxR', 'uBase', 'uShade', 'uIrid',
-    'uIridShift', 'uGloss', 'uTilt', 'uThP'];
+    'uIridShift', 'uGloss', 'uTilt', 'uThP', 'uSpread', 'uBirth'];
 
   // Status is not queried here: asking would block the page until the GPU finishes compiling.
   function compile(gl, type, src) {
@@ -418,6 +426,8 @@
     gl.uniform1f(u.uGloss, s.mat.gloss);
     gl.uniform2f(u.uTilt, s.tiltX, s.tiltY);
     gl.uniform1f(u.uThP, s.thP);
+    gl.uniform1f(u.uSpread, s.spread);
+    gl.uniform1f(u.uBirth, s.birth);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
