@@ -22,7 +22,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:locale:alternate" content="es_ES">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"LaPerla Creative","url":"https://laperla-creative.vercel.app/","image":"https://laperla-creative.vercel.app/assets/og.jpg","logo":"https://laperla-creative.vercel.app/assets/icons/icon-512.png","description":"LaPerla Creative is a founder-led design and technology studio. Brand identity, websites, mobile apps and custom software from one accountable team.","address":{"@type":"PostalAddress","addressLocality":"Royan","addressCountry":"FR"},"areaServed":"Worldwide","knowsLanguage":["en","fr","es"],"founder":[{"@type":"Person","name":"Maria"},{"@type":"Person","name":"Arthur"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"LaPerla Creative","url":"https://laperla-creative.vercel.app/","image":"https://laperla-creative.vercel.app/assets/og.jpg","logo":"https://laperla-creative.vercel.app/assets/icons/icon-512.png","description":"LaPerla Creative is a founder-led design and technology studio. Brand identity, websites, mobile apps and custom software from one accountable team.","address":{"@type":"PostalAddress","addressLocality":"Royan","addressCountry":"FR"},"areaServed":"Worldwide","email":"arthur.fenoulhet@gmail.com","knowsLanguage":["en","fr","es"],"founder":[{"@type":"Person","name":"Maria"},{"@type":"Person","name":"Arthur"}]}</script>
   <!-- /i18n:head -->
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,7 +31,7 @@
 
   <link rel="preload" href="/assets/fonts/noto-serif-display-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/geist-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6">
   <!-- Hide the hero until the opening plays; a timer releases it if scripts never run. -->
   <script>document.documentElement.classList.add('js', 'is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},4000);</script>
 </head>
@@ -50,7 +50,7 @@
       </a>
       <nav aria-label="Primary" data-i18n-attr="aria-label:nav.label">
         <ul class="nav__links">
-          <li><a href="#studio" data-i18n="nav.studio">Studio</a></li>
+          <li><a href="#work" data-i18n="nav.work">Work</a></li>
           <li><a href="#services" data-i18n="nav.services">Services</a></li>
           <li><a href="#process" data-i18n="nav.process">Process</a></li>
           <li><a href="#founders" data-i18n="nav.founders">Founders</a></li>
@@ -70,7 +70,7 @@
 
   <div class="menu" id="menu" hidden>
     <ul>
-      <li><a href="#studio" data-i18n="nav.studio">Studio</a></li>
+      <li><a href="#work" data-i18n="nav.work">Work</a></li>
       <li><a href="#services" data-i18n="nav.services">Services</a></li>
       <li><a href="#process" data-i18n="nav.process">Process</a></li>
       <li><a href="#founders" data-i18n="nav.founders">Founders</a></li>
@@ -110,6 +110,62 @@
         <div class="statement__pearl">
           <div class="pearl-anchor" id="anchor-statement" data-mobile-hidden data-lines="0.5" data-linestart="0.5" data-amp="0.8"><span class="css-pearl"></span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- WORK ======================================================= -->
+    <section class="work" id="work">
+      <div class="wrap">
+        <header class="work__head">
+          <h2 data-split data-i18n="work.title">Selected work.</h2>
+          <p data-reveal data-i18n="work.sub">Companies we have branded, designed and built software for.</p>
+        </header>
+        <div class="pearl-anchor pearl-anchor--park pearl-anchor--top" data-hidden data-lines="0.15" data-amp="0.5"></div>
+        <div class="work__list">
+          <article class="project project--scoutscapital" style="--i:0">
+            <div class="project__shade" aria-hidden="true"></div>
+            <div class="project__info">
+              <h3 class="project__name">ScoutsCapital</h3>
+              <p class="project__kicker" data-i18n="work.p1.kicker">Football performance platform</p>
+              <p class="project__text" data-i18n="work.p1.text">Every grassroots match and training session becomes verified data that scouts and clubs actually see, across a mobile app and a web platform.</p>
+              <p class="project__scope" data-i18n="work.scope">Brand identity, design and software</p>
+              <a class="project__link link-under" href="https://scoutscapital.com" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit</span> scoutscapital.com <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+            <div class="project__media" aria-hidden="true">
+              <div class="project__screen"><img src="/assets/work/scoutscapital-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div>
+              <div class="project__phone"><img src="/assets/work/scoutscapital-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
+            </div>
+          </article>
+          <article class="project project--opolabs" style="--i:1">
+            <div class="project__shade" aria-hidden="true"></div>
+            <div class="project__info">
+              <h3 class="project__name">OpoLabs</h3>
+              <p class="project__kicker" data-i18n="work.p2.kicker">AI exam preparation</p>
+              <p class="project__text" data-i18n="work.p2.text">An adaptive study platform for Spain’s Guardia Civil and Policía Nacional exams: theory, psychometric tests, fitness, languages and interview, in one place.</p>
+              <p class="project__scope" data-i18n="work.scope">Brand identity, design and software</p>
+              <a class="project__link link-under" href="https://opolabs.es" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit</span> opolabs.es <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+            <div class="project__media" aria-hidden="true">
+              <div class="project__screen"><img src="/assets/work/opolabs-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div>
+              <div class="project__phone"><img src="/assets/work/opolabs-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
+            </div>
+          </article>
+          <article class="project project--neuropredict" style="--i:2">
+            <div class="project__shade" aria-hidden="true"></div>
+            <div class="project__info">
+              <h3 class="project__name">Neuropredict</h3>
+              <p class="project__kicker" data-i18n="work.p3.kicker">AI neuromarketing</p>
+              <p class="project__text" data-i18n="work.p3.text">Predicts how audiences will react to ads, websites and social content before launch, with attention maps, emotion analysis and purchase intent.</p>
+              <p class="project__scope" data-i18n="work.scope">Brand identity, design and software</p>
+              <a class="project__link link-under" href="https://www.neuropredict.eu" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit</span> neuropredict.eu <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+            <div class="project__media" aria-hidden="true">
+              <div class="project__screen"><img src="/assets/work/neuropredict-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div>
+              <div class="project__phone"><img src="/assets/work/neuropredict-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
+            </div>
+          </article>
+        </div>
+        <div class="pearl-anchor pearl-anchor--park" data-hidden data-lines="0.15" data-amp="0.5"></div>
       </div>
     </section>
 
@@ -250,7 +306,8 @@
           </div>
           <h2 data-split data-i18n="contact.title">Made to be noticed. Built to matter.</h2>
           <p class="contact__lead" data-i18n="contact.lead">Tell us about your project. We will reply with a clear next step.</p>
-          <a class="contact__email" href="mailto:hello@laperlacreative.com">hello@laperlacreative.com</a>
+          <a class="contact__email" href="mailto:arthur.fenoulhet@gmail.com">arthur.fenoulhet@gmail.com</a>
+          <a class="contact__call link-under" href="mailto:arthur.fenoulhet@gmail.com?subject=Call%20request" data-i18n-attr="href:contact.callHref"><span data-i18n="contact.call">Book a call</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <p class="contact__where" data-i18n="contact.where">Royan, France. Working worldwide in English, French and Spanish.</p>
         </div>
 
@@ -301,7 +358,7 @@
       <ul class="footer__links">
         <li><a href="#services" data-i18n="nav.services">Services</a></li>
         <li><a href="#process" data-i18n="nav.process">Process</a></li>
-        <li><a href="mailto:hello@laperlacreative.com" data-i18n="form.email">Email</a></li>
+        <li><a href="mailto:arthur.fenoulhet@gmail.com" data-i18n="form.email">Email</a></li>
       </ul>
       <p class="footer__legal">&copy; 2026 LaPerla Creative</p>
     </div>
@@ -310,7 +367,7 @@
   <script defer src="/assets/vendor/gsap-3.12.5.min.js"></script>
   <script defer src="/assets/vendor/ScrollTrigger-3.12.5.min.js"></script>
   <script defer src="/assets/vendor/lenis-1.1.13.min.js"></script>
-  <script defer src="/assets/js/scene.js?v=5"></script>
-  <script defer src="/assets/js/app.js?v=5"></script>
+  <script defer src="/assets/js/scene.js?v=6"></script>
+  <script defer src="/assets/js/app.js?v=6"></script>
 </body>
 </html>

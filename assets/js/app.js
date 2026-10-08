@@ -342,8 +342,46 @@
     });
   }
 
-  /* ================================================================ outside / inside */
   const mm = gsap.matchMedia();
+
+  /* ================================================================ work */
+  // Desktop: each card's screenshot scrolls through the real site while the card is on screen,
+  // and a card eases back into the stack as the next one slides over it.
+  const projects = $$('.project');
+  if (!reduce) {
+    mm.add('(min-width: 901px)', () => {
+      const navH = () => parseFloat(getComputedStyle(root).getPropertyValue('--nav-h')) || 76;
+      const gap = () => parseFloat(getComputedStyle($('.work__list')).rowGap) || 0;
+      const stickAt = (i) => navH() + innerHeight * 0.025 + i * 16;
+      projects.forEach((card, i) => {
+        const screen = card.querySelector('.project__screen');
+        const img = screen.querySelector('img');
+        const last = i === projects.length - 1;
+        // the site's hero shows as the card arrives; once it settles, the page scrolls through
+        // until the next card covers it (the last card scrolls through as it passes)
+        gsap.fromTo(img, { y: 0 }, {
+          y: () => -Math.max(0, img.offsetHeight - screen.offsetHeight), ease: 'none',
+          scrollTrigger: {
+            trigger: card,
+            start: () => last ? 'top 45%' : 'top ' + stickAt(i),
+            end: () => '+=' + (last ? card.offsetHeight * 0.9 : card.offsetHeight + gap()),
+            scrub: 0.6, invalidateOnRefresh: true
+          }
+        });
+        gsap.fromTo(card.querySelector('.project__phone'), { y: 60 }, {
+          y: -30, ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top bottom', end: () => '+=' + (card.offsetHeight + innerHeight), scrub: true, invalidateOnRefresh: true }
+        });
+        const next = projects[i + 1];
+        if (!next) return;
+        const covered = { trigger: next, start: 'top bottom', end: () => 'top ' + stickAt(i + 1), scrub: true, invalidateOnRefresh: true };
+        gsap.to(card, { scale: 0.94, ease: 'none', scrollTrigger: covered });
+        gsap.to(card.querySelector('.project__shade'), { opacity: 0.55, ease: 'none', scrollTrigger: { ...covered } });
+      });
+    });
+  }
+
+  /* ================================================================ outside / inside */
   const adv = { digital: reduce ? 1 : 0 };
 
   if (!reduce) {
@@ -500,7 +538,7 @@
 
   /* ================================================================ nav */
   const navLinks = $$('.nav__links a');
-  ['studio', 'services', 'process', 'founders'].forEach((id) => {
+  ['work', 'services', 'process', 'founders'].forEach((id) => {
     const sec = $('#' + id);
     if (!sec) return;
     ScrollTrigger.create({
@@ -592,8 +630,8 @@
         '',
         String(data.get('message'))
       ].filter((l, i) => l !== '' || i === 3);
-      // TODO: swap mailto for a form endpoint (Formspree, Resend, a serverless function) before launch.
-      const href = 'mailto:hello@laperlacreative.com?subject=' + encodeURIComponent(t.subject + ' ' + data.get('name')) + '&body=' + encodeURIComponent(lines.join('\n'));
+      // Enquiries open the visitor's email app; a form endpoint (Formspree, Resend) can replace this later.
+      const href = 'mailto:arthur.fenoulhet@gmail.com?subject=' + encodeURIComponent(t.subject + ' ' + data.get('name')) + '&body=' + encodeURIComponent(lines.join('\n'));
       window.location.href = href;
       status.textContent = t.ok;
       status.classList.add('is-ok');

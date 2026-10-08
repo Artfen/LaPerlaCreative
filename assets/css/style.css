@@ -296,6 +296,51 @@ html[lang="es"] .hero__title { --fit: .92; }
 .statement__pearl { grid-column: 9 / span 4; position: relative; aspect-ratio: 1; }
 .statement__pearl .pearl-anchor { position: absolute; inset: 24%; }
 
+/* ---------------------------------------------------------------- work */
+/* Cards stack as you scroll: each one sticks below the nav and the next slides over it.
+   Inside, the site screenshot scrolls through the real page while the card is in view. */
+.work { position: relative; padding: clamp(4rem, 10vh, 7rem) 0 clamp(5rem, 12vh, 8rem); }
+.work__head { display: grid; gap: 1.4rem; margin-bottom: clamp(3rem, 8vh, 5rem); }
+.work__head p { color: var(--on-navy-muted); max-width: 38ch; font-size: 1.08rem; }
+.pearl-anchor--top { top: 0; bottom: auto; }
+.work__list { display: grid; gap: clamp(2rem, 6vh, 4rem); }
+.project {
+  --glow: rgba(124, 196, 192, .14);
+  position: sticky; top: calc(var(--nav-h) + 2.5vh + var(--i) * 16px);
+  height: min(76vh, 740px); min-height: 540px;
+  border-radius: var(--r-panel); overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  background:
+    radial-gradient(circle at 88% 12%, var(--glow), transparent 55%),
+    linear-gradient(155deg, #10304A 0%, #0B2335 55%, #081B29 100%);
+  box-shadow: inset 0 1px 0 rgba(247, 245, 239, .07), 0 -24px 60px -36px rgba(2, 8, 14, .9);
+  transform-origin: 50% 0;
+}
+.project--scoutscapital { --glow: rgba(63, 209, 160, .16); }
+.project--opolabs { --glow: rgba(247, 245, 239, .1); }
+.project--neuropredict { --glow: rgba(255, 98, 40, .15); }
+.project__shade { position: absolute; inset: 0; z-index: 3; background: #04101A; opacity: 0; pointer-events: none; }
+.project__info { position: relative; z-index: 2; padding: clamp(2.4rem, 4vw, 4rem) clamp(2rem, 3.6vw, 3.6rem); display: flex; flex-direction: column; justify-content: flex-start; gap: .9rem; }
+.project__name { font-size: clamp(2.6rem, 1.3rem + 2.7vw, 4.6rem); line-height: 1; letter-spacing: -.03em; }
+.project__kicker { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.15rem, 1rem + .4vw, 1.4rem); color: var(--pearl); margin-bottom: .4rem; }
+.project__text { color: var(--on-navy-muted); max-width: 38ch; }
+.project__scope { font-size: .88rem; color: var(--on-navy-muted); opacity: .85; margin-top: .4rem; }
+.project__link { display: inline-flex; align-items: center; gap: .45rem; align-self: flex-start; margin-top: .6rem; }
+.project__link .icon { width: .95em; height: .95em; }
+.project__media { position: relative; z-index: 1; }
+.project__screen {
+  position: absolute; left: 6%; top: 11%; width: 104%; aspect-ratio: 16 / 10;
+  border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 50px 100px -40px rgba(1, 6, 10, .85), 0 0 0 1px rgba(247, 245, 239, .1);
+}
+.project__screen img { width: 100%; height: auto; will-change: transform; }
+.project__phone {
+  position: absolute; left: 0; bottom: 7%; width: 22%; aspect-ratio: 640 / 1385;
+  border-radius: 24px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 5px #0A1824, 0 0 0 6px rgba(247, 245, 239, .14), 0 40px 70px -24px rgba(1, 6, 10, .9);
+}
+.project__phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
 /* ---------------------------------------------------------------- outside / inside */
 .advantage { position: relative; }
 .advantage__inner {
@@ -409,6 +454,8 @@ html[lang="es"] .hero__title { --fit: .92; }
 }
 .contact__email:hover { border-color: var(--sea); }
 .contact__where { color: var(--on-navy-muted); font-size: .92rem; }
+.contact__call { justify-self: start; display: inline-flex; align-items: center; gap: .45rem; font-size: .98rem; }
+.contact__call .icon { width: .95em; height: .95em; }
 
 .form { display: grid; gap: 1.7rem; align-content: end; }
 .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.7rem; }
@@ -483,6 +530,15 @@ html[lang="es"] .hero__title { --fit: .92; }
   /* the pearl skips this chapter on phones: the anchor stays as a flat marker with no radius */
   .statement__pearl { grid-column: 1 / -1; aspect-ratio: auto; height: 2px; }
   .statement__pearl .pearl-anchor { inset: 0; }
+
+  .work { padding: clamp(3rem, 8vh, 5rem) 0 clamp(4rem, 10vh, 6rem); }
+  .work__list { gap: 1.25rem; }
+  .project { position: relative; top: auto; height: auto; min-height: 0; grid-template-columns: 1fr; }
+  .project__info { padding: 1.8rem 1.4rem .4rem; justify-content: flex-start; }
+  .project__name { font-size: clamp(2.3rem, 10vw, 3rem); }
+  .project__media { display: grid; place-items: center; padding: 1.8rem 0 2.2rem; }
+  .project__screen { display: none; }
+  .project__phone { position: relative; left: auto; bottom: auto; width: min(58%, 230px); border-radius: 28px; }
 
   .advantage__inner { padding: clamp(4rem, 10vh, 6rem) var(--gutter); column-gap: 1.2rem; row-gap: 2rem; }
   .adv-stage { width: min(64vw, 38svh); }

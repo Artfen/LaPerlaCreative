@@ -24,6 +24,7 @@ This rewrites `fr/index.html` and `es/index.html` (never edit those by hand), th
 - `assets/css/style.css`: design tokens (palette, type, spacing) at the top, then one block per section, then a phones block that simplifies the layout
 - `assets/js/scene.js`: the WebGL pearl, wave lines, tide line and contact panel (one fragment shader, compiled in the background)
 - `assets/js/app.js`: smooth scroll, the pearl's path through the page, the opening, and the services finishes
+- `assets/work/`: screenshots of the client sites for Selected work (desktop page captures and phone captures, WebP)
 - `assets/og.jpg`: social sharing image; `assets/icons/`: home-screen and favicon images rendered from the pearl
 - `404.html`: the page shown for broken links
 - `site.webmanifest`, `sitemap.xml`, `robots.txt`
@@ -44,7 +45,7 @@ Each section places an invisible `.pearl-anchor`. The pearl blends between the a
 
 ## Before launch
 
-- `hello@laperlacreative.com` is a placeholder (index.html and app.js). Replace with the real address.
+- Enquiries and call requests go to arthur.fenoulhet@gmail.com (index.html, app.js, the `contact.callHref` translations and the structured data in `tools/i18n.mjs`).
 - The contact form opens the visitor's email app (mailto). Swap for a form endpoint (Formspree, Resend, a serverless function) to capture leads directly; see the TODO in `app.js`.
 - Make `og:image` an absolute URL once the domain is known.
 - Reduced motion, no-WebGL (including a lost graphics context on mobile) and mobile layouts are handled and tested.

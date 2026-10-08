@@ -6,7 +6,6 @@
   "skip": "Aller au contenu",
   "nav.brand": "LaPerla Creative, retour en haut de page",
   "nav.label": "Navigation principale",
-  "nav.studio": "Studio",
   "nav.services": "Services",
   "nav.process": "Méthode",
   "nav.founders": "Fondateurs",
@@ -92,5 +91,18 @@
   "form.errEmail": "Merci de saisir une adresse e-mail valide.",
   "form.errMsg": "Quelques phrases sur votre projet nous aideront à vous répondre.",
   "form.ok": "Merci. Votre messagerie devrait s’ouvrir avec votre demande prête à être envoyée.",
-  "form.subject": "Demande de projet de"
+  "form.subject": "Demande de projet de",
+  "nav.work": "Réalisations",
+  "work.title": "Nos réalisations.",
+  "work.sub": "Des entreprises dont nous avons créé l’identité, le design et le logiciel.",
+  "work.p1.kicker": "Plateforme de performance football",
+  "work.p1.text": "Chaque match et chaque entraînement du football amateur deviennent des données vérifiées que les recruteurs et les clubs consultent vraiment, sur une application mobile et une plateforme web.",
+  "work.p2.kicker": "Préparation aux concours par IA",
+  "work.p2.text": "Une plateforme d’entraînement adaptative pour les concours de la Guardia Civil et de la Policía Nacional : théorie, tests psychotechniques, épreuves physiques, langues et entretien, au même endroit.",
+  "work.p3.kicker": "Neuromarketing et IA",
+  "work.p3.text": "Prédit la réaction du public face aux publicités, aux sites web et aux contenus sociaux avant leur lancement, avec cartes d’attention, analyse des émotions et intention d’achat.",
+  "work.scope": "Identité de marque, design et logiciel",
+  "work.visit": "Voir",
+  "contact.call": "Réserver un appel",
+  "contact.callHref": "mailto:arthur.fenoulhet@gmail.com?subject=Demande%20d%E2%80%99appel"
 }

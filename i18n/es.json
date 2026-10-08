@@ -6,7 +6,6 @@
   "skip": "Saltar al contenido",
   "nav.brand": "LaPerla Creative, volver arriba",
   "nav.label": "Navegación principal",
-  "nav.studio": "Estudio",
   "nav.services": "Servicios",
   "nav.process": "Proceso",
   "nav.founders": "Fundadores",
@@ -14,15 +13,12 @@
   "nav.close": "Cerrar menú",
   "lang.label": "Idioma",
   "cta.start": "Empezar un proyecto",
-
   "hero.line1": "Diseñado para destacar.",
   "hero.line2": "Construido para rendir.",
   "hero.sub": "Identidad de marca, webs, apps móviles y software a medida, diseñados y desarrollados por un estudio dirigido por sus fundadores.",
   "hero.more": "Ver servicios",
-
   "statement.title": "Un estudio, de la idea al impacto.",
   "statement.lead": "El diseño, la ingeniería y la estrategia suelen repartirse entre tres agencias distintas. Nosotros los reunimos en un solo equipo, para que nada se pierda entre la marca y el producto.",
-
   "adv.outTitle": "Bella por fuera.",
   "adv.out1": "Identidad de marca",
   "adv.out2": "Visualización 3D",
@@ -32,7 +28,6 @@
   "adv.in2": "Apps móviles",
   "adv.in3": "Software a medida",
   "adv.body": "Lo que la gente ve y la tecnología que lo hace funcionar. Un solo equipo, un único interlocutor.",
-
   "services.title": "Tres áreas, un solo equipo.",
   "services.sub": "Para fundadores, empresas en crecimiento y marcas premium de estilo de vida e inmobiliarias.",
   "design.name": "Diseño",
@@ -56,7 +51,6 @@
   "strat.i3": "Planificación de productos digitales",
   "strat.i4": "Estrategia de experiencia de usuario",
   "strat.i5": "Consultoría de crecimiento",
-
   "process.title": "Un proceso ligero.",
   "process.sub": "Un equipo pequeño y experimentado, un proceso claro y un alcance bien definido.",
   "step1.title": "Descubrir",
@@ -73,14 +67,12 @@
   "step6.text": "Mantenimiento, iteración y crecimiento.",
   "process.outroTitle": "Relaciones, no solo proyectos.",
   "process.outroText": "Tras el lanzamiento seguimos a tu lado como socio creativo y técnico, con soporte mensual para diseño, mejoras de producto y mantenimiento.",
-
   "founders.title": "Dirigido por sus fundadores.",
   "founders.sub": "Dos disciplinas, un mismo nivel de exigencia. Trabajas directamente con quienes hacen el trabajo.",
   "maria.role": "Dirección creativa",
   "maria.bio": "Diseñadora multidisciplinar: identidad, webs, publicidad, UI/UX y visualización 3D. Responsable de la calidad visual de cada proyecto.",
   "arthur.role": "Tecnología y negocio",
   "arthur.bio": "Desarrollador con cinco años de experiencia y formación en neuromarketing. Dirige la ingeniería, la entrega y la estrategia.",
-
   "contact.title": "Hecho para que se note. Construido para que importe.",
   "contact.lead": "Cuéntanos tu proyecto. Te responderemos con un siguiente paso claro.",
   "contact.where": "Royan, Francia. Trabajamos en todo el mundo en español, inglés y francés.",
@@ -99,5 +91,18 @@
   "form.errEmail": "Introduce un email válido.",
   "form.errMsg": "Un par de frases sobre el proyecto nos ayudan a responderte mejor.",
   "form.ok": "Gracias. Tu aplicación de correo debería abrirse con la solicitud lista para enviar.",
-  "form.subject": "Solicitud de proyecto de"
+  "form.subject": "Solicitud de proyecto de",
+  "nav.work": "Proyectos",
+  "work.title": "Proyectos destacados.",
+  "work.sub": "Empresas para las que hemos creado la marca, el diseño y el software.",
+  "work.p1.kicker": "Plataforma de rendimiento futbolístico",
+  "work.p1.text": "Cada partido y entrenamiento de fútbol base se convierte en datos verificados que ojeadores y clubes realmente ven, en una app móvil y una plataforma web.",
+  "work.p2.kicker": "Preparación de oposiciones con IA",
+  "work.p2.text": "Una plataforma de estudio adaptativa para las oposiciones a Guardia Civil y Policía Nacional: teoría, psicotécnicos, pruebas físicas, idiomas y entrevista en un solo lugar.",
+  "work.p3.kicker": "Neuromarketing con IA",
+  "work.p3.text": "Predice cómo reaccionará el público ante anuncios, webs y contenido social antes del lanzamiento, con mapas de atención, análisis de emociones e intención de compra.",
+  "work.scope": "Identidad de marca, diseño y software",
+  "work.visit": "Ver",
+  "contact.call": "Reservar una llamada",
+  "contact.callHref": "mailto:arthur.fenoulhet@gmail.com?subject=Solicitud%20de%20llamada"
 }

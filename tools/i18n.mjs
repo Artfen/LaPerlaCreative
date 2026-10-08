@@ -103,6 +103,7 @@ function headBlock(lang, description) {
     description,
     address: { '@type': 'PostalAddress', addressLocality: 'Royan', addressCountry: 'FR' },
     areaServed: 'Worldwide',
+    email: 'arthur.fenoulhet@gmail.com',
     knowsLanguage: ['en', 'fr', 'es'],
     founder: [{ '@type': 'Person', name: 'Maria' }, { '@type': 'Person', name: 'Arthur' }]
   };
