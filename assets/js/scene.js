@@ -40,6 +40,7 @@
     'uniform float uIridShift;',
     'uniform float uGloss;',
     'uniform vec2  uTilt;',
+    'uniform float uThP;        // theme at the pearl centre, computed once per frame in JS',
     '',
     'const vec3 NAVY  = vec3(0.031, 0.106, 0.161);',
     'const vec3 DEEP  = vec3(0.014, 0.058, 0.094);',
@@ -77,11 +78,6 @@
     '  float d = sdRoundBox(p - (uBox.xy + h), h, uBoxR);',
     '  return 1.0 - smoothstep(-0.8, 0.8, d);',
     '}',
-    '// 0 = Atlantic navy, 1 = warm ivory',
-    'float themeAt(vec2 p) {',
-    '  float s = smoothstep(-0.8, 0.8, p.y - shoreY(p.x));',
-    '  return s * (1.0 - boxMask(p));',
-    '}',
     '',
     'void main() {',
     '  vec2 view = uRes / uDpr;',
@@ -90,8 +86,9 @@
     '  vec2 P = uPearl.xy;',
     '  float R = uPearl.z;',
     '  float inBox = boxMask(p);',
-    '  float th = themeAt(p);',
-    '  float thP = themeAt(P);',
+    '  // 0 = Atlantic navy, 1 = warm ivory',
+    '  float th = smoothstep(-0.8, 0.8, p.y - shoreY(p.x)) * (1.0 - inBox);',
+    '  float thP = uThP;',
     '',
     '  // ---------------------------------------------------------------- background',
     '  vec2 uv = p / view;',
@@ -109,7 +106,7 @@
     '',
     '  // foam: echoes of the tide line, drawn on the navy side only',
     '  float sy = shoreY(p.x);',
-    '  if (uShore > -60.0 && uShore < view.y + 60.0) {',
+    '  if (abs(p.y - uShore) < 70.0) {',
     '    float foam = 0.0;',
     '    for (int k = 1; k <= 3; k++) {',
     '      float fk = float(k);',
@@ -156,7 +153,7 @@
     '  col = mix(col, NAVY, clamp(lineA * 0.5, 0.0, 1.0) * th);',
     '',
     '  // ---------------------------------------------------------------- orbit rings',
-    '  if (R > 6.0 && uRings > 0.001) {',
+    '  if (R > 6.0 && uRings > 0.001 && dP < R * 1.62) {',
     '    float ang = atan(p.y - P.y, p.x - P.x);',
     '    float rings = 0.0;',
     '    for (int i = 0; i < 3; i++) {',
@@ -178,7 +175,7 @@
     '  }',
     '',
     '  // ---------------------------------------------------------------- digital orbit',
-    '  if (R > 6.0 && uDigital > 0.001) {',
+    '  if (R > 6.0 && uDigital > 0.001 && dP < R * 1.62 + 6.0) {',
     '    float k = smoothstep(0.0, 0.35, uDigital);',
     '    float orad = R * 1.3;',
     '    float ang2 = atan(P.y - p.y, p.x - P.x);',
@@ -280,25 +277,26 @@
 
   var UNIFORMS = ['uRes', 'uDpr', 'uTime', 'uPhase', 'uPearl', 'uMouse', 'uMouseR', 'uLines', 'uLineStart',
     'uLineReveal', 'uAmp', 'uRings', 'uDigital', 'uShore', 'uBox', 'uBoxR', 'uBase', 'uShade', 'uIrid',
-    'uIridShift', 'uGloss', 'uTilt'];
+    'uIridShift', 'uGloss', 'uTilt', 'uThP'];
 
+  // Status is not queried here: asking would block the page until the GPU finishes compiling.
   function compile(gl, type, src) {
     var s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      console.warn('[LaPerla] shader compile failed:', gl.getShaderInfoLog(s));
-      gl.deleteShader(s);
-      return null;
-    }
     return s;
   }
 
-  function PearlScene(canvas) {
+  function PearlScene(canvas, hooks) {
     this.ok = false;
     this.canvas = canvas;
+    this.hooks = hooks || {};
     this.quality = 1;
-    this.maxDpr = 1.75;
+    // Phones get a lower resolution cap: the scene is soft-edged, and fill rate is the
+    // main cost on mobile GPUs. Low-memory or low-core devices go a step further.
+    var touch = matchMedia('(hover: none)').matches;
+    var lowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    this.maxDpr = touch ? (lowEnd ? 1.25 : 1.5) : 1.75;
     this.glslLines = FRAG.split('\n').filter(function (l) { return l.trim() && l.trim().indexOf('//') !== 0; }).length;
 
     var gl = null;
@@ -306,17 +304,61 @@
       gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
     } catch (e) { gl = null; }
     if (!gl || !gl.getExtension('OES_standard_derivatives')) return;
+    this.gl = gl;
+    this.supported = true;
+    // paint the Atlantic navy straight away, before the shader has finished building
+    gl.clearColor(0.031, 0.106, 0.161, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
 
-    var vs = compile(gl, gl.VERTEX_SHADER, VERT);
-    var fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return;
+    var self = this;
+    // Mobile browsers drop WebGL contexts under memory pressure or when a tab is backgrounded.
+    canvas.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault();
+      self.ok = false;
+      if (self.hooks.lost) self.hooks.lost();
+    }, false);
+    canvas.addEventListener('webglcontextrestored', function () {
+      if (self.init() && self.hooks.restored) self.hooks.restored();
+    }, false);
+
+    this.init();
+  }
+
+  // Compiling is asynchronous where the browser allows it (KHR_parallel_shader_compile):
+  // the shader builds in the background while the loader plays, and render() picks it up
+  // once it is ready. Without the extension it falls back to a normal synchronous build.
+  PearlScene.prototype.init = function () {
+    var gl = this.gl;
+    this.ok = false;
+    if (!gl.getExtension('OES_standard_derivatives')) return false;
+    this.vs = compile(gl, gl.VERTEX_SHADER, VERT);
+    this.fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
     var prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
+    gl.attachShader(prog, this.vs);
+    gl.attachShader(prog, this.fs);
     gl.linkProgram(prog);
+    this.prog = prog;
+    this.parallel = gl.getExtension('KHR_parallel_shader_compile');
+    this.pending = true;
+    if (!this.parallel) return this.finish();
+    return true;
+  };
+
+  PearlScene.prototype.poll = function () {
+    if (!this.pending) return this.ok;
+    if (this.gl.isContextLost()) return false;
+    if (this.parallel && !this.gl.getProgramParameter(this.prog, this.parallel.COMPLETION_STATUS_KHR)) return false;
+    return this.finish();
+  };
+
+  PearlScene.prototype.finish = function () {
+    var gl = this.gl, prog = this.prog;
+    this.pending = false;
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      console.warn('[LaPerla] program link failed:', gl.getProgramInfoLog(prog));
-      return;
+      console.warn('[LaPerla] shader build failed:', gl.getShaderInfoLog(this.fs) || gl.getProgramInfoLog(prog));
+      this.supported = false;
+      if (this.hooks.failed) this.hooks.failed();
+      return false;
     }
     gl.useProgram(prog);
 
@@ -329,19 +371,17 @@
 
     this.u = {};
     for (var i = 0; i < UNIFORMS.length; i++) this.u[UNIFORMS[i]] = gl.getUniformLocation(prog, UNIFORMS[i]);
-
-    this.gl = gl;
     this.ok = true;
     this.resize(true);
+    return true;
+  };
 
-    var self = this;
-    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.ok = false; }, false);
-  }
-
+  // The canvas is 100lvh tall in CSS, so its size only changes with width or orientation,
+  // never with the mobile address bar. That keeps the drawing buffer and the page in step.
   PearlScene.prototype.resize = function (force) {
-    var w = window.innerWidth, h = window.innerHeight;
-    // On touch devices the browser chrome changes the height while scrolling; ignore small jumps.
-    if (!force && this.w === w && Math.abs(this.h - h) < 140 && matchMedia('(hover: none)').matches) return;
+    var w = this.canvas.clientWidth || window.innerWidth;
+    var h = this.canvas.clientHeight || window.innerHeight;
+    if (!force && this.w === w && this.h === h) return;
     var dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr) * this.quality;
     this.w = w; this.h = h; this.dpr = dpr;
     this.canvas.width = Math.max(1, Math.round(w * dpr));
@@ -352,6 +392,7 @@
   PearlScene.prototype.pixels = function () { return this.canvas.width * this.canvas.height; };
 
   PearlScene.prototype.render = function (s) {
+    if (this.pending) this.poll();
     if (!this.ok) return;
     var gl = this.gl, u = this.u;
     gl.uniform2f(u.uRes, this.canvas.width, this.canvas.height);
@@ -376,6 +417,7 @@
     gl.uniform1f(u.uIridShift, s.mat.shift);
     gl.uniform1f(u.uGloss, s.mat.gloss);
     gl.uniform2f(u.uTilt, s.tiltX, s.tiltY);
+    gl.uniform1f(u.uThP, s.thP);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 

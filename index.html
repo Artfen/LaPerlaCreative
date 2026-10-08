@@ -2,7 +2,7 @@
 <html lang="en" class="is-loading">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LaPerla Creative | Creative &amp; Technology Studio</title>
   <meta name="description" content="LaPerla Creative is a founder-led creative and technology studio from Royan, France. Brand identity, websites, apps, 3D and strategy from one accountable team.">
   <meta name="theme-color" content="#081B29">
@@ -14,14 +14,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,100..900;1,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Fonts are self-hosted (latin subsets); the two used above the fold are preloaded -->
+  <link rel="preload" href="assets/fonts/noto-serif-display-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
   <noscript><style>.loader{display:none}</style></noscript>
 </head>
 <body>
+  <!-- Icons: Phosphor (regular), MIT licence, inlined as a sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-arrow-counter-clockwise" viewBox="0 0 256 256"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-bed" viewBox="0 0 256 256"><path d="M216,72H32V48a8,8,0,0,0-16,0V208a8,8,0,0,0,16,0V176H240v32a8,8,0,0,0,16,0V112A40,40,0,0,0,216,72ZM32,88h72v72H32Zm88,72V88h96a24,24,0,0,1,24,24v48Z"/></symbol><symbol id="i-eye" viewBox="0 0 256 256"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol><symbol id="i-paper-plane-tilt" viewBox="0 0 256 256"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></symbol><symbol id="i-sun-horizon" viewBox="0 0 256 256"><path d="M240,152H199.55a73.54,73.54,0,0,0,.45-8,72,72,0,0,0-144,0,73.54,73.54,0,0,0,.45,8H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM72,144a56,56,0,1,1,111.41,8H72.59A56.13,56.13,0,0,1,72,144Zm144,56a8,8,0,0,1-8,8H48a8,8,0,0,1,0-16H208A8,8,0,0,1,216,200ZM72.84,43.58a8,8,0,0,1,14.32-7.16l8,16a8,8,0,0,1-14.32,7.16Zm-56,48.84a8,8,0,0,1,10.74-3.57l16,8a8,8,0,0,1-7.16,14.31l-16-8A8,8,0,0,1,16.84,92.42Zm192,15.16a8,8,0,0,1,3.58-10.73l16-8a8,8,0,1,1,7.16,14.31l-16,8a8,8,0,0,1-10.74-3.58Zm-48-55.16,8-16a8,8,0,0,1,14.32,7.16l-8,16a8,8,0,1,1-14.32-7.16Z"/></symbol><symbol id="i-waves" viewBox="0 0 256 256"><path d="M222.16,177.25a8,8,0,0,1-1,11.25c-17.36,14.39-32.86,19.5-47,19.5-18.58,0-34.82-8.82-49.93-17-25.35-13.76-47.24-25.64-79.07.74a8,8,0,1,1-10.22-12.31c40.17-33.28,70.32-16.92,96.93-2.48,25.35,13.75,47.24,25.63,79.07-.74A8,8,0,0,1,222.16,177.25Zm-11.27-57c-31.83,26.38-53.72,14.5-79.07.74-26.61-14.43-56.76-30.79-96.93,2.49a8,8,0,0,0,10.22,12.31c31.83-26.38,53.72-14.5,79.07-.74,15.11,8.19,31.35,17,49.93,17,14.14,0,29.64-5.11,47-19.5a8,8,0,1,0-10.22-12.31ZM45.11,79.8c31.83-26.37,53.72-14.49,79.07-.74,15.11,8.2,31.35,17,49.93,17,14.14,0,29.64-5.12,47-19.5a8,8,0,1,0-10.22-12.31c-31.83,26.38-53.72,14.5-79.07.74C105.21,50.58,75.06,34.22,34.89,67.5A8,8,0,1,0,45.11,79.8Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol></svg>
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- One full-screen WebGL pass: the pearl, the wave field, the tide line and the deep-sea panel. -->
@@ -63,7 +64,7 @@
         </ul>
       </nav>
       <div class="nav__end">
-        <a class="btn btn--nav magnetic" href="#contact">Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        <a class="btn btn--nav magnetic" href="#contact">Start a project <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         <button class="nav__burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
       </div>
     </div>
@@ -92,7 +93,7 @@
           </h1>
           <p class="hero__sub">Brand identity, websites, apps and 3D, designed and engineered by one founder&#8209;led team.</p>
           <div class="hero__ctas">
-            <a class="btn btn--pearl magnetic" href="#contact">Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn btn--pearl magnetic" href="#contact">Start a project <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             <a class="link-under" href="#studio">Explore the studio</a>
           </div>
         </div>
@@ -105,24 +106,28 @@
     <!-- MANIFESTO ================================================== -->
     <section class="manifesto" id="studio">
       <div class="wrap manifesto__grid">
-        <p class="manifesto__text" data-scrub-words><em>One studio. From idea to impact.</em> We bring exceptional design, custom engineering and strategic thinking together to build complete digital experiences for ambitious businesses, from the first sketch to the live product and everything after.</p>
+        <header class="manifesto__head">
+          <h2 data-split>One studio. <em>From idea to impact.</em></h2>
+          <p class="manifesto__lead" data-reveal>Design, engineering and strategy usually live in three separate agencies. We bring them together in one team.</p>
+        </header>
         <div class="manifesto__pearl">
           <div class="pearl-anchor" id="anchor-manifesto" data-mobile-hidden data-lines="0.55" data-linestart="0.5" data-rings="0" data-amp="0.8"><span class="css-pearl"></span></div>
         </div>
-        <dl class="stats">
-          <div class="stat" data-reveal>
-            <dt><span class="stat__num" data-count="2">2</span></dt>
-            <dd>Founders with complementary disciplines</dd>
-          </div>
-          <div class="stat" data-reveal>
-            <dt><span class="stat__num" data-count="3">3</span></dt>
-            <dd>Integrated practices under one roof</dd>
-          </div>
-          <div class="stat" data-reveal>
-            <dt><span class="stat__num" data-count="3">3</span></dt>
-            <dd>Working languages: English, French and Spanish</dd>
-          </div>
-        </dl>
+        <ol class="pillars">
+          <li class="pillar">
+            <span class="pillar__word">Design</span>
+            <span class="pillar__line">Identities and interfaces people remember.</span>
+          </li>
+          <li class="pillar">
+            <span class="pillar__word">Engineering</span>
+            <span class="pillar__line">Websites and apps built to perform.</span>
+          </li>
+          <li class="pillar">
+            <span class="pillar__word">Strategy</span>
+            <span class="pillar__line">Grounded in how people think, feel and decide.</span>
+          </li>
+        </ol>
+        <p class="manifesto__close" data-reveal>From the first sketch to the live product, and everything after.</p>
       </div>
     </section>
 
@@ -229,6 +234,10 @@
         <div class="practices__panels">
 
           <!-- Creative: real-time 3D -->
+          <div class="practice-intro" data-practice="creative">
+            <p class="practice-intro__name">Creative</p>
+            <ul class="practice-intro__list"><li>Identity &amp; brand systems</li><li>Graphic design &amp; campaigns</li><li>Web and product UI/UX</li><li>3D rendering &amp; visualisation</li><li>Marketing assets</li></ul>
+          </div>
           <article class="panel" id="panel-lab" data-practice="creative">
             <header class="panel__head" data-reveal>
               <h3>3D, rendered live.</h3>
@@ -300,6 +309,10 @@
           </article>
 
           <!-- Digital: responsive component -->
+          <div class="practice-intro" data-practice="digital">
+            <p class="practice-intro__name">Digital</p>
+            <ul class="practice-intro__list"><li>Bespoke websites</li><li>E-commerce experiences</li><li>Mobile and web applications</li><li>Backend architecture &amp; APIs</li><li>Deployment &amp; integrations</li></ul>
+          </div>
           <article class="panel" id="panel-responsive" data-practice="digital">
             <header class="panel__head" data-reveal>
               <h3>Interfaces that adapt.</h3>
@@ -323,11 +336,11 @@
                         <h4 class="listing__title">Les Terrasses de Pontaillac</h4>
                         <p class="listing__desc">Sea-facing residences with private terraces, a short walk from the beach.</p>
                         <ul class="listing__facts">
-                          <li><i class="ph ph-bed" aria-hidden="true"></i>2 to 4 bedrooms</li>
-                          <li><i class="ph ph-waves" aria-hidden="true"></i>Ocean views</li>
-                          <li><i class="ph ph-sun-horizon" aria-hidden="true"></i>West-facing terraces</li>
+                          <li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>2 to 4 bedrooms</li>
+                          <li><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg>Ocean views</li>
+                          <li><svg class="icon" aria-hidden="true"><use href="#i-sun-horizon"/></svg>West-facing terraces</li>
                         </ul>
-                        <button type="button" class="listing__cta" id="listing-cta"><span>Book a viewing</span><i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+                        <button type="button" class="listing__cta" id="listing-cta"><span>Book a viewing</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                       </div>
                     </div>
                   </div>
@@ -379,6 +392,10 @@
           </article>
 
           <!-- Strategy: attention -->
+          <div class="practice-intro" data-practice="strategy">
+            <p class="practice-intro__name">Strategy</p>
+            <ul class="practice-intro__list"><li>Neuromarketing insights</li><li>Conversion optimisation</li><li>Digital product planning</li><li>User experience strategy</li><li>Growth and digital consulting</li></ul>
+          </div>
           <article class="panel" id="panel-attention" data-practice="strategy">
             <header class="panel__head" data-reveal>
               <h3>Designed for attention.</h3>
@@ -402,8 +419,8 @@
                 <svg class="attention__path" id="att-path" aria-hidden="true"></svg>
               </div>
               <div class="attention__bar">
-                <button type="button" class="chip" id="att-gaze" aria-pressed="false"><i class="ph ph-eye" aria-hidden="true"></i>Show the likely gaze path</button>
-                <button type="button" class="chip chip--ghost" id="att-clear"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>Clear</button>
+                <button type="button" class="chip" id="att-gaze" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Show the likely gaze path</button>
+                <button type="button" class="chip chip--ghost" id="att-clear"><svg class="icon" aria-hidden="true"><use href="#i-arrow-counter-clockwise"/></svg>Clear</button>
                 <p class="attention__note">Illustrative demo. Client studies use real eye-tracking data and attention models.</p>
               </div>
             </div>
@@ -507,7 +524,7 @@
         <div class="contact__head">
           <h2 data-split>Made to be noticed. <em>Built to matter.</em></h2>
           <p class="contact__lead">Tell us about your project. We will come back to you with a clear next step.</p>
-          <a class="contact__email" href="mailto:hello@laperlacreative.com">hello@laperlacreative.com <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="contact__email" href="mailto:hello@laperlacreative.com">hello@laperlacreative.com <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
           <p class="contact__where">Royan, France. Working worldwide in English, French and Spanish.</p>
         </div>
 
@@ -560,7 +577,7 @@
             <p class="field__err" id="f-msg-err" role="alert"></p>
           </div>
           <div class="form__end">
-            <button class="btn btn--pearl magnetic" type="submit">Send enquiry <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+            <button class="btn btn--pearl magnetic" type="submit">Send enquiry <svg class="icon" aria-hidden="true"><use href="#i-paper-plane-tilt"/></svg></button>
             <p class="form__status" id="form-status" role="status"></p>
           </div>
         </form>
@@ -569,7 +586,7 @@
   </main>
 
   <footer class="footer is-ivory">
-    <p class="footer__mark" aria-label="LaPerla Creative"><span>LaPerla</span></p>
+    <p class="footer__mark" aria-hidden="true"><span>LaPerla</span></p>
     <div class="footer__row">
       <p>&copy; 2026 LaPerla Creative. Designed and built in-house.</p>
       <ul class="footer__links">
@@ -584,10 +601,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="assets/js/scene.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script defer src="assets/vendor/gsap-3.12.5.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger-3.12.5.min.js"></script>
+  <script defer src="assets/vendor/lenis-1.1.13.min.js"></script>
+  <script defer src="assets/js/scene.js?v=3"></script>
+  <script defer src="assets/js/app.js?v=3"></script>
 </body>
 </html>
