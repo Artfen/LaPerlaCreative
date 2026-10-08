@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="no-gl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | LaPerla Creative</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#081B29">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5">
+  <style>
+    .lost { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 3rem var(--gutter); position: relative; overflow: hidden; }
+    .lost__inner { position: relative; display: grid; justify-items: center; gap: 1.4rem; }
+    .lost__pearl { position: relative; width: 132px; aspect-ratio: 1; margin-bottom: 1rem; animation: drift 6s ease-in-out infinite; }
+    .lost__pearl .css-pearl { display: block; }
+    .lost h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem); }
+    .lost p { color: var(--on-navy-muted); }
+    .lost__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.6rem; margin-top: .8rem; font-size: .95rem; }
+    .lost__links a:first-child { color: var(--on-navy); }
+    .lost__links a + a { opacity: .7; }
+    /* a few slow lines of water behind the pearl */
+    .lost__water { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background: repeating-radial-gradient(ellipse 120% 60% at 50% 40%, transparent 0 34px, rgba(124, 196, 192, .14) 34px 35px); }
+    @keyframes drift { 50% { transform: translateY(-10px); } }
+    @media (prefers-reduced-motion: reduce) { .lost__pearl { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <div class="lost__water" aria-hidden="true"></div>
+    <div class="lost__inner">
+      <div class="lost__pearl" aria-hidden="true"><span class="css-pearl"></span></div>
+      <h1>Lost at sea.</h1>
+      <p>This page has drifted away.</p>
+      <div class="lost__links">
+        <a class="link-under" href="/">Back to the home page</a>
+        <a class="link-under" href="/fr/" lang="fr">Retour à l’accueil</a>
+        <a class="link-under" href="/es/" lang="es">Volver al inicio</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -8,13 +8,25 @@ python3 -m http.server 5173
 
 Then visit http://localhost:5173. Deployed on Vercel with framework preset "Other", no build command and the repository root as the output directory.
 
+## Languages
+
+The site is in English (`/`), French (`/fr/`) and Spanish (`/es/`). `index.html` is the source: every translatable piece of text carries `data-i18n="key"`, and the French and Spanish strings live in `i18n/fr.json` and `i18n/es.json`. After changing `index.html` or a translation, rebuild the other languages:
+
+```
+node tools/i18n.mjs
+```
+
+This rewrites `fr/index.html` and `es/index.html` (never edit those by hand), the language tags in each page's `<head>`, the Google business data, `sitemap.xml` and `robots.txt`. It stops with an error if a translation is missing. The site address lives in one place at the top of `tools/i18n.mjs` (`SITE`); change it when the custom domain is live and run the script again.
+
 ## Structure
 
-- `index.html`: all content and copy
+- `index.html`: all content and copy (English)
 - `assets/css/style.css`: design tokens (palette, type, spacing) at the top, then one block per section, then a phones block that simplifies the layout
 - `assets/js/scene.js`: the WebGL pearl, wave lines, tide line and contact panel (one fragment shader, compiled in the background)
 - `assets/js/app.js`: smooth scroll, the pearl's path through the page, the opening, and the services finishes
-- `assets/og.jpg`: social sharing image
+- `assets/og.jpg`: social sharing image; `assets/icons/`: home-screen and favicon images rendered from the pearl
+- `404.html`: the page shown for broken links
+- `site.webmanifest`, `sitemap.xml`, `robots.txt`
 
 Everything is self-hosted, so the page makes no third-party requests:
 

@@ -415,23 +415,53 @@
     travel.wx = travel.wy = travel.wf = null;
   }
 
+  // Phones: the same wave, turned vertical. Nodes alternate left and right edges, with
+  // vertical tangents so the line leaves each node straight down before it swings across.
+  function buildWaveV() {
+    if (!track || innerWidth > 900) { wave = null; return; }
+    const tr = track.getBoundingClientRect();
+    const nodes = steps.map((s) => {
+      const r = s.querySelector('.step__node').getBoundingClientRect();
+      return { x: r.left + r.width / 2 - tr.left, y: r.top + r.height / 2 - tr.top };
+    });
+    const first = nodes[0], lastN = nodes[nodes.length - 1];
+    const pts = [{ x: first.x, y: first.y - 70 }, ...nodes, { x: lastN.x, y: lastN.y + 70 }];
+    let d = 'M' + pts[0].x + ',' + pts[0].y;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], h = (b.y - a.y) * 0.5;
+      d += ' C' + a.x + ',' + (a.y + h) + ' ' + b.x + ',' + (b.y - h) + ' ' + b.x + ',' + b.y;
+    }
+    const W = track.clientWidth, H = track.scrollHeight;
+    waveSvg.setAttribute('width', W); waveSvg.setAttribute('height', H);
+    waveSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    waveBg.setAttribute('d', d); waveFg.setAttribute('d', d);
+    const len = waveFg.getTotalLength();
+    const N = 360, xs = new Float32Array(N + 1), ys = new Float32Array(N + 1);
+    for (let i = 0; i <= N; i++) { const p = waveFg.getPointAtLength((i / N) * len); xs[i] = p.x; ys[i] = p.y; }
+    waveFg.style.strokeDasharray = len;
+    wave = { len, xs, ys, N, vertical: true, nodes: nodes.map((p) => p.y) };
+    travel.wx = travel.wy = travel.wf = null;
+  }
+
   const travel = { on: false, x: 0, y: 0, vx: 0, vy: 0, r: 17, f: 0, wx: null, wy: null, wf: null };
+  // The pearl rides the wave at the middle of the screen: horizontally on desktop (the track
+  // slides under it), vertically on phones (the page scrolls under it).
   function readTraveller() {
     travel.on = !!wave;
     if (!wave) return;
-    const tx = gsap.getProperty(track, 'x') || 0;
-    const target = innerWidth * 0.5 - tx;
-    const { xs, ys, N } = wave;
+    const tr = track.getBoundingClientRect();
+    const { xs, ys, N, vertical } = wave;
+    const axis = vertical ? ys : xs;
+    const target = vertical ? innerHeight * 0.5 - tr.top : innerWidth * 0.5 - (gsap.getProperty(track, 'x') || 0);
     let lo = 0, hi = N;
-    if (target <= xs[0]) hi = 0;
-    else if (target >= xs[N]) lo = hi = N;
-    else { while (hi - lo > 1) { const m = (lo + hi) >> 1; if (xs[m] < target) lo = m; else hi = m; } }
-    const span = xs[hi] - xs[lo];
-    const f = span > 0 ? (target - xs[lo]) / span : 0;
+    if (target <= axis[0]) hi = 0;
+    else if (target >= axis[N]) lo = hi = N;
+    else { while (hi - lo > 1) { const m = (lo + hi) >> 1; if (axis[m] < target) lo = m; else hi = m; } }
+    const span = axis[hi] - axis[lo];
+    const f = span > 0 ? (target - axis[lo]) / span : 0;
     travel.x = lerp(xs[lo], xs[hi], f);
     travel.y = lerp(ys[lo], ys[hi], f);
     travel.f = lerp(lo, hi, f) / N;
-    const tr = track.getBoundingClientRect();
     travel.vx = tr.left + travel.x;
     travel.vy = tr.top + travel.y;
   }
@@ -441,7 +471,8 @@
     if (x !== travel.wx || y !== travel.wy) {
       travel.wx = x; travel.wy = y;
       traveller.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      steps.forEach((s, i) => s.classList.toggle('is-on', x >= wave.nodes[i] - 2));
+      const pos = wave.vertical ? y : x;
+      steps.forEach((s, i) => s.classList.toggle('is-on', pos >= wave.nodes[i] - 2));
     }
     const f = Math.round(travel.f * 1000) / 1000;
     if (f !== travel.wf) { travel.wf = f; waveFg.style.strokeDashoffset = wave.len * (1 - f); }
@@ -459,6 +490,12 @@
     });
     ScrollTrigger.addEventListener('refresh', buildWave);
     return () => { ScrollTrigger.removeEventListener('refresh', buildWave); tw.kill(); gsap.set(track, { x: 0 }); wave = null; };
+  });
+
+  mm.add('(max-width: 900px)', () => {
+    buildWaveV();
+    ScrollTrigger.addEventListener('refresh', buildWaveV);
+    return () => { ScrollTrigger.removeEventListener('refresh', buildWaveV); wave = null; };
   });
 
   /* ================================================================ nav */
@@ -488,7 +525,7 @@
     if (!root.classList.contains('menu-open')) return;
     root.classList.remove('menu-open');
     burger.setAttribute('aria-expanded', 'false');
-    burger.setAttribute('aria-label', 'Open menu');
+    burger.setAttribute('aria-label', burger.dataset.labelOpen);
     menu.hidden = true;
     if (lenis) lenis.start();
     burger.focus();
@@ -498,7 +535,7 @@
     root.classList.add('menu-open');
     navEl.classList.remove('nav--hidden');
     burger.setAttribute('aria-expanded', 'true');
-    burger.setAttribute('aria-label', 'Close menu');
+    burger.setAttribute('aria-label', burger.dataset.labelClose);
     menu.hidden = false;
     if (lenis) lenis.stop();
     if (!reduce) gsap.from('#menu li', { yPercent: 50, opacity: 0, stagger: 0.06, duration: 0.9, ease: 'expo.out' });
@@ -524,10 +561,12 @@
   const form = $('#contact-form');
   if (form) {
     const status = $('#form-status');
+    // messages come from data attributes so each language page carries its own
+    const t = form.dataset;
     const fields = {
-      name: { el: $('#f-name'), err: $('#f-name-err'), test: (v) => v.trim().length > 1, msg: 'Please tell us your name.' },
-      email: { el: $('#f-email'), err: $('#f-email-err'), test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), msg: 'Please enter a valid email address.' },
-      message: { el: $('#f-msg'), err: $('#f-msg-err'), test: (v) => v.trim().length > 9, msg: 'A sentence or two about the project helps us reply properly.' }
+      name: { el: $('#f-name'), err: $('#f-name-err'), test: (v) => v.trim().length > 1, msg: t.errName },
+      email: { el: $('#f-email'), err: $('#f-email-err'), test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), msg: t.errEmail },
+      message: { el: $('#f-msg'), err: $('#f-msg-err'), test: (v) => v.trim().length > 9, msg: t.errMsg }
     };
     Object.values(fields).forEach((f) => f.el.addEventListener('input', () => {
       if (f.test(f.el.value)) { f.err.textContent = ''; f.el.closest('.field').classList.remove('has-error'); f.el.removeAttribute('aria-invalid'); }
@@ -554,9 +593,9 @@
         String(data.get('message'))
       ].filter((l, i) => l !== '' || i === 3);
       // TODO: swap mailto for a form endpoint (Formspree, Resend, a serverless function) before launch.
-      const href = 'mailto:hello@laperlacreative.com?subject=' + encodeURIComponent('Project enquiry from ' + data.get('name')) + '&body=' + encodeURIComponent(lines.join('\n'));
+      const href = 'mailto:hello@laperlacreative.com?subject=' + encodeURIComponent(t.subject + ' ' + data.get('name')) + '&body=' + encodeURIComponent(lines.join('\n'));
       window.location.href = href;
-      status.textContent = 'Thank you. Your email app should open with the enquiry ready to send.';
+      status.textContent = t.ok;
       status.classList.add('is-ok');
     });
   }
