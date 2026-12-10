@@ -22,8 +22,8 @@ This rewrites `fr/index.html` and `es/index.html` (never edit those by hand), th
 
 - `index.html`: all content and copy (English)
 - `assets/css/style.css`: design tokens (palette, type, spacing) at the top, then one block per section, then a phones block that simplifies the layout
-- `assets/js/app.js`: smooth scroll, the pearl's path through the page, the pencil-and-ink lines (hero horizon, process wave), the opening, and the services finishes
-- `assets/pearls/`: the pearl renders (Blender, Cycles), one per finish plus a cut-open one for Outside / Inside. Each is a 900px transparent WebP with the pearl filling 71% of the width, centred at (0.498, 0.472); `app.js` and the `.anchor-img` rule rely on those numbers, so keep them if you re-render
+- `assets/js/app.js`: smooth scroll, the pearl's path through the page, the process line (a dotted guide traced over by hand-wobbled ink), the opening, and the services finishes
+- `assets/pearls/`: the pearl renders (Blender, Cycles), one per finish plus a cut-open one for Outside / Inside. Each is a 1400px transparent WebP with the pearl filling 71% of the width, centred at (0.499, 0.484); `app.js` and the `.anchor-img` rule rely on those numbers, so keep them if you re-render
 - `assets/work/`: screenshots of the client sites for Selected work (desktop page captures and phone captures, WebP)
 - `assets/og.jpg`: social sharing image; `assets/icons/`: home-screen and favicon images rendered from the pearl render
 - `404.html`: the page shown for broken links
@@ -32,14 +32,14 @@ This rewrites `fr/index.html` and `es/index.html` (never edit those by hand), th
 Everything is self-hosted, so the page makes no third-party requests:
 
 - `assets/vendor/`: GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13
-- `assets/fonts/`: Newsreader, normal and italic (variable weight and optical size, latin subsets, from Google Fonts, SIL Open Font License)
+- `assets/fonts/`: Newsreader (headlines) and Archivo (text and buttons), variable, latin subsets, from Google Fonts, SIL Open Font License
 - Icons: Phosphor (regular), inlined as an SVG sprite at the top of `index.html`
 
 `vercel.json` sets cache and security headers. CSS and JS are cached for a day, so when you change `style.css` or `app.js`, bump the `?v=` number on their tags in `index.html` so visitors get the new version straight away.
 
 ## How the pearl moves
 
-The page opens on a pencil horizon; it is inked from left to right and the pearl drops onto it. The pearl is one fixed element (`#pearl`) holding the renders; in the services it takes a finish per practice (set with `data-finish` on each `.practice`: `akoya`, `tahiti`, `seaglass`), and in Outside / Inside it turns into the cut pearl.
+The page opens on the dark sea with the pearl at macro scale, cropped by the screen; as you scroll it shrinks into the travelling pearl. A tide line turns the page pale for services, process and founders. The pearl is one fixed element (`#pearl`) holding the renders; in the services it takes a finish per practice (set with `data-finish` on each `.practice`: `akoya`, `tahiti`, `seaglass`), and in Outside / Inside it turns into the cut pearl.
 
 Each section places an invisible `.pearl-anchor`. The pearl blends between the anchor above and below the middle of the screen. Attributes on an anchor: `data-hidden` (the pearl dives away), `data-mobile-hidden`, `data-shadow` (a contact shadow, for anchors where the pearl rests on the paper).
 

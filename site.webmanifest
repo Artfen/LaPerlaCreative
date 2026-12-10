@@ -3,8 +3,8 @@
   "short_name": "LaPerla",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#E5E3DB",
-  "theme_color": "#E5E3DB",
+  "background_color": "#06191F",
+  "theme_color": "#06191F",
   "icons": [
     { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }

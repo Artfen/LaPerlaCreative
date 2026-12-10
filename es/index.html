@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">LaPerla Creative | Estudio de diseño y tecnología</title>
   <meta name="description" content="LaPerla Creative es un estudio de diseño y tecnología dirigido por sus fundadores. Identidad de marca, webs, apps móviles y software a medida con un solo equipo." data-i18n-attr="content:meta.desc">
-  <meta name="theme-color" content="#E5E3DB">
+  <meta name="theme-color" content="#06191F">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LaPerla Creative">
   <meta property="og:title" content="LaPerla Creative | Diseñado para destacar. Construido para rendir." data-i18n-attr="content:meta.ogTitle">
@@ -30,8 +30,9 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/pearls/pearl-akoya.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="/assets/css/style.css?v=7">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8">
   <!-- Hide the hero until the opening plays; a timer releases it if scripts never run. -->
   <script>document.documentElement.classList.add('js', 'is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},4000);</script>
 </head>
@@ -43,10 +44,10 @@
        Each finish is its own Blender render; they cross-fade as the services change. -->
   <div class="pearl" id="pearl" aria-hidden="true">
     <span class="pearl__shadow"></span>
-    <img class="pearl__img pearl__img--akoya" src="/assets/pearls/pearl-akoya.webp" alt="" width="900" height="900" decoding="async">
-    <img class="pearl__img pearl__img--tahiti" src="/assets/pearls/pearl-tahiti.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
-    <img class="pearl__img pearl__img--seaglass" src="/assets/pearls/pearl-seaglass.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
-    <img class="pearl__img pearl__img--inside" src="/assets/pearls/pearl-inside.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
+    <img class="pearl__img pearl__img--akoya" src="/assets/pearls/pearl-akoya.webp" alt="" width="1400" height="1400" decoding="async">
+    <img class="pearl__img pearl__img--tahiti" src="/assets/pearls/pearl-tahiti.webp" alt="" width="1400" height="1400" loading="lazy" decoding="async">
+    <img class="pearl__img pearl__img--seaglass" src="/assets/pearls/pearl-seaglass.webp" alt="" width="1400" height="1400" loading="lazy" decoding="async">
+    <img class="pearl__img pearl__img--inside" src="/assets/pearls/pearl-inside.webp" alt="" width="1400" height="1400" loading="lazy" decoding="async">
   </div>
 
   <header class="nav" id="nav">
@@ -88,79 +89,82 @@
   <main id="main">
 
     <!-- HERO ======================================================= -->
-    <!-- A pencil horizon, inked over as the page opens; the pearl comes to rest on it. -->
+    <!-- The pearl opens the page at macro scale, cropped by the screen; as you scroll it
+         shrinks into the travelling pearl that follows you through the site. -->
     <section class="hero" id="top">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <h1 class="hero__title">
-            <span class="line"><span data-i18n="hero.line1">Diseñado para destacar.</span></span>
-            <span class="line"><span data-i18n="hero.line2">Construido para rendir.</span></span>
-          </h1>
-          <p class="hero__sub" data-i18n="hero.sub">Identidad de marca, webs, apps móviles y software a medida, diseñados y desarrollados por un estudio dirigido por sus fundadores.</p>
-          <div class="hero__ctas">
-            <a class="btn" href="#contact" data-i18n="cta.start">Empezar un proyecto</a>
-            <a class="link-ink" href="#services" data-i18n="hero.more">Ver servicios</a>
-          </div>
-        </div>
-        <div class="hero__stage">
-          <div class="pearl-anchor" id="anchor-hero" data-shadow><img class="anchor-img" src="/assets/pearls/pearl-akoya.webp" alt="" width="900" height="900"></div>
+      <div class="pearl-anchor hero__pearl" id="anchor-hero"><img class="anchor-img" src="/assets/pearls/pearl-akoya.webp" alt="" width="1400" height="1400"></div>
+      <div class="wrap hero__copy">
+        <h1 class="hero__title">
+          <span class="line"><span data-i18n="hero.line1">Diseñado para destacar.</span></span>
+          <span class="line"><span data-i18n="hero.line2">Construido para rendir.</span></span>
+        </h1>
+        <p class="hero__sub" data-i18n="hero.sub">Identidad de marca, webs, apps móviles y software a medida, diseñados y desarrollados por un estudio dirigido por sus fundadores.</p>
+        <div class="hero__ctas">
+          <a class="btn" href="#contact" data-i18n="cta.start">Empezar un proyecto</a>
+          <a class="link-line" href="#services" data-i18n="hero.more">Ver servicios</a>
         </div>
       </div>
-      <svg class="horizon" id="horizon" aria-hidden="true"><path class="pencil"/><path class="ink"/><path class="ink ink--echo"/></svg>
+      <ul class="wrap hero__clients">
+        <li><a href="#work"><strong>ScoutsCapital</strong> <span data-i18n="work.p1.kicker">Plataforma de rendimiento futbolístico</span></a></li>
+        <li><a href="#work"><strong>OpoLabs</strong> <span data-i18n="work.p2.kicker">Preparación de oposiciones con IA</span></a></li>
+        <li><a href="#work"><strong>Neuropredict</strong> <span data-i18n="work.p3.kicker">Neuromarketing con IA</span></a></li>
+      </ul>
     </section>
 
     <!-- STATEMENT ================================================== -->
     <section class="statement" id="studio">
       <div class="wrap statement__grid">
-        <h2 data-i18n="statement.title">Un estudio, de la idea al impacto.</h2>
-        <p class="statement__lead" data-i18n="statement.lead">El diseño, la ingeniería y la estrategia suelen repartirse entre tres agencias distintas. Nosotros los reunimos en un solo equipo, para que nada se pierda entre la marca y el producto.</p>
+        <div class="statement__copy">
+          <h2 data-i18n="statement.title">Un estudio, de la idea al impacto.</h2>
+          <p class="statement__lead" data-i18n="statement.lead">El diseño, la ingeniería y la estrategia suelen repartirse entre tres agencias distintas. Nosotros los reunimos en un solo equipo, para que nada se pierda entre la marca y el producto.</p>
+        </div>
+        <div class="statement__pearl"><div class="pearl-anchor" id="anchor-statement" data-mobile-hidden></div></div>
       </div>
-      <div class="pearl-anchor pearl-anchor--park" data-hidden></div>
     </section>
 
     <!-- WORK ======================================================= -->
-    <!-- Each project is laid out like a proof on the studio table: the site printed out and
-         scrolling, the phone screen as a second print laid over it. -->
+    <!-- Each project: the live site scrolling inside a window, the phone screen laid over it. -->
     <section class="work" id="work">
+      <div class="pearl-anchor pearl-anchor--park pearl-anchor--top" data-hidden></div>
       <div class="wrap">
         <header class="work__head">
           <h2 data-i18n="work.title">Proyectos destacados.</h2>
           <p data-i18n="work.sub">Empresas para las que hemos creado la marca, el diseño y el software.</p>
         </header>
         <div class="work__list">
-          <article class="project" style="--tilt:-1.1deg">
+          <article class="project">
             <div class="project__info">
               <h3 class="project__name">ScoutsCapital</h3>
               <p class="project__kicker" data-i18n="work.p1.kicker">Plataforma de rendimiento futbolístico</p>
               <p class="project__text" data-i18n="work.p1.text">Cada partido y entrenamiento de fútbol base se convierte en datos verificados que ojeadores y clubes realmente ven, en una app móvil y una plataforma web.</p>
               <p class="project__scope" data-i18n="work.scope">Identidad de marca, diseño y software</p>
-              <a class="project__link link-ink" href="https://scoutscapital.com" target="_blank" rel="noopener"><span data-i18n="work.visit">Ver</span> scoutscapital.com <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a class="project__link link-line" href="https://scoutscapital.com" target="_blank" rel="noopener"><span data-i18n="work.visit">Ver</span> scoutscapital.com <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
             <div class="project__media" aria-hidden="true">
               <div class="proof"><div class="proof__screen"><img src="/assets/work/scoutscapital-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div></div>
               <div class="proof proof--phone"><img src="/assets/work/scoutscapital-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
             </div>
           </article>
-          <article class="project" style="--tilt:.8deg">
+          <article class="project">
             <div class="project__info">
               <h3 class="project__name">OpoLabs</h3>
               <p class="project__kicker" data-i18n="work.p2.kicker">Preparación de oposiciones con IA</p>
               <p class="project__text" data-i18n="work.p2.text">Una plataforma de estudio adaptativa para las oposiciones a Guardia Civil y Policía Nacional: teoría, psicotécnicos, pruebas físicas, idiomas y entrevista en un solo lugar.</p>
               <p class="project__scope" data-i18n="work.scope">Identidad de marca, diseño y software</p>
-              <a class="project__link link-ink" href="https://opolabs.es" target="_blank" rel="noopener"><span data-i18n="work.visit">Ver</span> opolabs.es <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a class="project__link link-line" href="https://opolabs.es" target="_blank" rel="noopener"><span data-i18n="work.visit">Ver</span> opolabs.es <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
             <div class="project__media" aria-hidden="true">
               <div class="proof"><div class="proof__screen"><img src="/assets/work/opolabs-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div></div>
               <div class="proof proof--phone"><img src="/assets/work/opolabs-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
             </div>
           </article>
-          <article class="project" style="--tilt:-.6deg">
+          <article class="project">
             <div class="project__info">
               <h3 class="project__name">Neuropredict</h3>
               <p class="project__kicker" data-i18n="work.p3.kicker">Neuromarketing con IA</p>
               <p class="project__text" data-i18n="work.p3.text">Predice cómo reaccionará el público ante anuncios, webs y contenido social antes del lanzamiento, con mapas de atención, análisis de emociones e intención de compra.</p>
               <p class="project__scope" data-i18n="work.scope">Identidad de marca, diseño y software</p>
-              <a class="project__link link-ink" href="https://www.neuropredict.eu" target="_blank" rel="noopener"><span data-i18n="work.visit">Ver</span> neuropredict.eu <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a class="project__link link-line" href="https://www.neuropredict.eu" target="_blank" rel="noopener"><span data-i18n="work.visit">Ver</span> neuropredict.eu <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
             <div class="project__media" aria-hidden="true">
               <div class="proof"><div class="proof__screen"><img src="/assets/work/neuropredict-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div></div>
@@ -184,7 +188,7 @@
           </ul>
         </div>
         <div class="adv-stage">
-          <div class="pearl-anchor" id="anchor-advantage" data-shadow><img class="anchor-img" src="/assets/pearls/pearl-inside.webp" alt="" width="900" height="900" loading="lazy"></div>
+          <div class="pearl-anchor" id="anchor-advantage"><img class="anchor-img" src="/assets/pearls/pearl-inside.webp" alt="" width="1400" height="1400" loading="lazy"></div>
         </div>
         <div class="adv-col adv-col--in">
           <h2 class="adv-title" data-i18n="adv.inTitle">Brillante por dentro.</h2>
@@ -199,7 +203,8 @@
     </section>
 
     <!-- SERVICES =================================================== -->
-    <section class="services" id="services">
+    <section class="services is-light" id="services">
+      <svg class="tide" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V31C120 22 214 18 338 25S566 44 700 40 930 15 1062 14 1300 33 1440 27V60Z"/></svg>
       <div class="wrap services__grid">
         <header class="services__head">
           <h2 data-i18n="services.title">Tres áreas, un solo equipo.</h2>
@@ -253,7 +258,7 @@
     <!-- PROCESS ==================================================== -->
     <!-- The page's spine: a pencil line swings down through the steps and the pearl inks it
          over as you scroll. Built in app.js from the positions of the step nodes. -->
-    <section class="process" id="process">
+    <section class="process is-light" id="process">
       <div class="process__track" id="process-track">
         <div class="process__intro">
           <h2 data-i18n="process.title">Un proceso ligero.</h2>
@@ -280,7 +285,7 @@
     </section>
 
     <!-- FOUNDERS =================================================== -->
-    <section class="founders" id="founders">
+    <section class="founders is-light" id="founders">
       <div class="wrap founders__grid">
         <header class="founders__head">
           <h2 data-i18n="founders.title">Dirigido por sus fundadores.</h2>
@@ -301,16 +306,16 @@
     </section>
 
     <!-- CONTACT ==================================================== -->
-    <section class="contact" id="contact">
+    <section class="contact is-light" id="contact">
       <div class="contact__panel" id="contact-panel">
         <div class="contact__head">
           <div class="contact__stage">
-            <div class="pearl-anchor" id="anchor-contact"><img class="anchor-img" src="/assets/pearls/pearl-akoya.webp" alt="" width="900" height="900" loading="lazy"></div>
+            <div class="pearl-anchor" id="anchor-contact"><img class="anchor-img" src="/assets/pearls/pearl-akoya.webp" alt="" width="1400" height="1400" loading="lazy"></div>
           </div>
           <h2 data-i18n="contact.title">Hecho para que se note. Construido para que importe.</h2>
           <p class="contact__lead" data-i18n="contact.lead">Cuéntanos tu proyecto. Te responderemos con un siguiente paso claro.</p>
           <a class="contact__email" href="mailto:arthur.fenoulhet@gmail.com">arthur.fenoulhet@gmail.com</a>
-          <a class="contact__call link-ink" href="mailto:arthur.fenoulhet@gmail.com?subject=Solicitud%20de%20llamada" data-i18n-attr="href:contact.callHref" data-i18n="contact.call">Reservar una llamada</a>
+          <a class="contact__call link-line" href="mailto:arthur.fenoulhet@gmail.com?subject=Solicitud%20de%20llamada" data-i18n-attr="href:contact.callHref" data-i18n="contact.call">Reservar una llamada</a>
           <p class="contact__where" data-i18n="contact.where">Royan, Francia. Trabajamos en todo el mundo en español, inglés y francés.</p>
         </div>
 
@@ -355,7 +360,7 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer is-light">
     <div class="footer__row">
       <p class="footer__brand">LaPerla <span class="brand__light">Creative</span></p>
       <ul class="footer__links">
@@ -370,6 +375,6 @@
   <script defer src="/assets/vendor/gsap-3.12.5.min.js"></script>
   <script defer src="/assets/vendor/ScrollTrigger-3.12.5.min.js"></script>
   <script defer src="/assets/vendor/lenis-1.1.13.min.js"></script>
-  <script defer src="/assets/js/app.js?v=7"></script>
+  <script defer src="/assets/js/app.js?v=8"></script>
 </body>
 </html>
