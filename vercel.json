@@ -30,6 +30,15 @@
       ]
     },
     {
+      "source": "/assets/pearls/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
       "source": "/assets/css/(.*)",
       "headers": [
         {
@@ -49,15 +58,6 @@
     },
     {
       "source": "/assets/og.jpg",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        }
-      ]
-    },
-    {
-      "source": "/assets/favicon.svg",
       "headers": [
         {
           "key": "Cache-Control",

@@ -22,30 +22,32 @@ This rewrites `fr/index.html` and `es/index.html` (never edit those by hand), th
 
 - `index.html`: all content and copy (English)
 - `assets/css/style.css`: design tokens (palette, type, spacing) at the top, then one block per section, then a phones block that simplifies the layout
-- `assets/js/scene.js`: the WebGL pearl, wave lines, tide line and contact panel (one fragment shader, compiled in the background)
-- `assets/js/app.js`: smooth scroll, the pearl's path through the page, the opening, and the services finishes
+- `assets/js/app.js`: smooth scroll, the pearl's path through the page, the pencil-and-ink lines (hero horizon, process wave), the opening, and the services finishes
+- `assets/pearls/`: the pearl renders (Blender, Cycles), one per finish plus a cut-open one for Outside / Inside. Each is a 900px transparent WebP with the pearl filling 71% of the width, centred at (0.498, 0.472); `app.js` and the `.anchor-img` rule rely on those numbers, so keep them if you re-render
 - `assets/work/`: screenshots of the client sites for Selected work (desktop page captures and phone captures, WebP)
-- `assets/og.jpg`: social sharing image; `assets/icons/`: home-screen and favicon images rendered from the pearl
+- `assets/og.jpg`: social sharing image; `assets/icons/`: home-screen and favicon images rendered from the pearl render
 - `404.html`: the page shown for broken links
 - `site.webmanifest`, `sitemap.xml`, `robots.txt`
 
 Everything is self-hosted, so the page makes no third-party requests:
 
 - `assets/vendor/`: GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13
-- `assets/fonts/`: Noto Serif Display and Geist (latin subsets, from Google Fonts)
+- `assets/fonts/`: Newsreader, normal and italic (variable weight and optical size, latin subsets, from Google Fonts, SIL Open Font License)
 - Icons: Phosphor (regular), inlined as an SVG sprite at the top of `index.html`
 
-`vercel.json` sets cache and security headers. CSS and JS are cached for a day, so when you change `style.css`, `scene.js` or `app.js`, bump the `?v=` number on their tags in `index.html` so visitors get the new version straight away.
+`vercel.json` sets cache and security headers. CSS and JS are cached for a day, so when you change `style.css` or `app.js`, bump the `?v=` number on their tags in `index.html` so visitors get the new version straight away.
 
 ## How the pearl moves
 
-The page opens on a single horizon line; the pearl is born on it and the water unfolds around it. In the services, the pearl takes a finish per practice (set with `data-finish` on each `.practice`: `akoya`, `tahiti`, `seaglass`).
+The page opens on a pencil horizon; it is inked from left to right and the pearl drops onto it. The pearl is one fixed element (`#pearl`) holding the renders; in the services it takes a finish per practice (set with `data-finish` on each `.practice`: `akoya`, `tahiti`, `seaglass`), and in Outside / Inside it turns into the cut pearl.
 
-Each section places an invisible `.pearl-anchor`. The pearl blends between the anchor above and below the middle of the screen. Attributes on an anchor tune that chapter: `data-lines` (wave intensity), `data-rings`, `data-amp`, `data-linestart`, `data-hidden` (pearl dives away), `data-mobile-hidden`.
+Each section places an invisible `.pearl-anchor`. The pearl blends between the anchor above and below the middle of the screen. Attributes on an anchor: `data-hidden` (the pearl dives away), `data-mobile-hidden`, `data-shadow` (a contact shadow, for anchors where the pearl rests on the paper).
+
+The process line is built from the step nodes' positions, traced twice (dotted pencil, then ink with a second fainter stroke) with a slow wobble baked into the path, and the ink is revealed up to the pearl as you scroll. Without JavaScript, the anchors show still renders instead.
 
 ## Before launch
 
 - Enquiries and call requests go to arthur.fenoulhet@gmail.com (index.html, app.js, the `contact.callHref` translations and the structured data in `tools/i18n.mjs`).
 - The contact form opens the visitor's email app (mailto). Swap for a form endpoint (Formspree, Resend, a serverless function) to capture leads directly; see the TODO in `app.js`.
 - Make `og:image` an absolute URL once the domain is known.
-- Reduced motion, no-WebGL (including a lost graphics context on mobile) and mobile layouts are handled and tested.
+- Reduced motion, no-JavaScript and mobile layouts are handled.

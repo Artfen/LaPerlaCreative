@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">LaPerla Creative | Design and technology studio</title>
   <meta name="description" content="LaPerla Creative is a founder-led design and technology studio. Brand identity, websites, mobile apps and custom software from one accountable team." data-i18n-attr="content:meta.desc">
-  <meta name="theme-color" content="#081B29">
+  <meta name="theme-color" content="#E5E3DB">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LaPerla Creative">
   <meta property="og:title" content="LaPerla Creative | Designed to stand out. Built to perform." data-i18n-attr="content:meta.ogTitle">
@@ -24,28 +24,34 @@
   <meta property="og:locale:alternate" content="es_ES">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"LaPerla Creative","url":"https://laperla-creative.vercel.app/","image":"https://laperla-creative.vercel.app/assets/og.jpg","logo":"https://laperla-creative.vercel.app/assets/icons/icon-512.png","description":"LaPerla Creative is a founder-led design and technology studio. Brand identity, websites, mobile apps and custom software from one accountable team.","address":{"@type":"PostalAddress","addressLocality":"Royan","addressCountry":"FR"},"areaServed":"Worldwide","email":"arthur.fenoulhet@gmail.com","knowsLanguage":["en","fr","es"],"founder":[{"@type":"Person","name":"Maria"},{"@type":"Person","name":"Arthur"}]}</script>
   <!-- /i18n:head -->
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="preload" href="/assets/fonts/noto-serif-display-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/geist-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=6">
+  <link rel="preload" href="/assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/pearls/pearl-akoya.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7">
   <!-- Hide the hero until the opening plays; a timer releases it if scripts never run. -->
   <script>document.documentElement.classList.add('js', 'is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},4000);</script>
 </head>
 <body>
-  <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol></svg>
+  <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol></svg>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-  <!-- One full-screen WebGL pass: the pearl, the water, the tide line and the contact panel. -->
-  <canvas id="gl" aria-hidden="true"></canvas>
+  <!-- The pearl: one rendered object that travels the page from anchor to anchor (app.js).
+       Each finish is its own Blender render; they cross-fade as the services change. -->
+  <div class="pearl" id="pearl" aria-hidden="true">
+    <span class="pearl__shadow"></span>
+    <img class="pearl__img pearl__img--akoya" src="/assets/pearls/pearl-akoya.webp" alt="" width="900" height="900" decoding="async">
+    <img class="pearl__img pearl__img--tahiti" src="/assets/pearls/pearl-tahiti.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
+    <img class="pearl__img pearl__img--seaglass" src="/assets/pearls/pearl-seaglass.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
+    <img class="pearl__img pearl__img--inside" src="/assets/pearls/pearl-inside.webp" alt="" width="900" height="900" loading="lazy" decoding="async">
+  </div>
 
   <header class="nav" id="nav">
     <div class="wrap nav__inner">
       <a class="brand" href="#top" aria-label="LaPerla Creative, back to top" data-i18n-attr="aria-label:nav.brand">
-        <span class="brand__pearl" aria-hidden="true"></span>
+        <img class="brand__pearl" src="/assets/icons/favicon-32.png" alt="" width="32" height="32">
         <span class="brand__word">LaPerla <span class="brand__light">Creative</span></span>
       </a>
       <nav aria-label="Primary" data-i18n-attr="aria-label:nav.label">
@@ -62,7 +68,7 @@
           <a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">FR</a>
           <a href="/es/" hreflang="es" lang="es" data-lang="es">ES</a>
         </nav>
-        <a class="btn btn--nav magnetic" href="#contact"><span data-i18n="cta.start">Start a project</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="btn btn--nav" href="#contact" data-i18n="cta.start">Start a project</a>
         <button class="nav__burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" data-i18n-attr="aria-label:nav.open;data-label-open:nav.open;data-label-close:nav.close"><span></span><span></span></button>
       </div>
     </div>
@@ -81,95 +87,91 @@
   <main id="main">
 
     <!-- HERO ======================================================= -->
+    <!-- A pencil horizon, inked over as the page opens; the pearl comes to rest on it. -->
     <section class="hero" id="top">
       <div class="wrap hero__grid">
-        <div class="hero__stage">
-          <div class="pearl-anchor" id="anchor-hero" data-lines="1" data-linestart="0.36" data-linestart-mobile="0" data-rings="0.35" data-amp="1"><span class="css-pearl"></span></div>
-        </div>
         <div class="hero__copy">
           <h1 class="hero__title">
             <span class="line"><span data-i18n="hero.line1">Designed to stand out.</span></span>
-            <span class="line"><em data-i18n="hero.line2">Built to perform.</em></span>
+            <span class="line"><span data-i18n="hero.line2">Built to perform.</span></span>
           </h1>
           <p class="hero__sub" data-i18n="hero.sub">Brand identity, websites, mobile apps and custom software, designed and built by one founder&#8209;led studio.</p>
           <div class="hero__ctas">
-            <a class="btn btn--pearl magnetic" href="#contact"><span data-i18n="cta.start">Start a project</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-            <a class="link-under" href="#services" data-i18n="hero.more">See our services</a>
+            <a class="btn" href="#contact" data-i18n="cta.start">Start a project</a>
+            <a class="link-ink" href="#services" data-i18n="hero.more">See our services</a>
           </div>
         </div>
+        <div class="hero__stage">
+          <div class="pearl-anchor" id="anchor-hero" data-shadow><img class="anchor-img" src="/assets/pearls/pearl-akoya.webp" alt="" width="900" height="900"></div>
+        </div>
       </div>
+      <svg class="horizon" id="horizon" aria-hidden="true"><path class="pencil"/><path class="ink"/><path class="ink ink--echo"/></svg>
     </section>
 
     <!-- STATEMENT ================================================== -->
     <section class="statement" id="studio">
       <div class="wrap statement__grid">
-        <div class="statement__copy">
-          <h2 data-split data-i18n="statement.title">One studio, from idea to impact.</h2>
-          <p class="statement__lead" data-reveal data-i18n="statement.lead">Design, engineering and strategy usually live in three separate agencies. We bring them together in one team, so nothing gets lost between the brand and the build.</p>
-        </div>
-        <div class="statement__pearl">
-          <div class="pearl-anchor" id="anchor-statement" data-mobile-hidden data-lines="0.5" data-linestart="0.5" data-amp="0.8"><span class="css-pearl"></span></div>
-        </div>
+        <h2 data-i18n="statement.title">One studio, from idea to impact.</h2>
+        <p class="statement__lead" data-i18n="statement.lead">Design, engineering and strategy usually live in three separate agencies. We bring them together in one team, so nothing gets lost between the brand and the build.</p>
       </div>
+      <div class="pearl-anchor pearl-anchor--park" data-hidden></div>
     </section>
 
     <!-- WORK ======================================================= -->
+    <!-- Each project is laid out like a proof on the studio table: the site printed out and
+         scrolling, the phone screen as a second print laid over it. -->
     <section class="work" id="work">
       <div class="wrap">
         <header class="work__head">
-          <h2 data-split data-i18n="work.title">Selected work.</h2>
-          <p data-reveal data-i18n="work.sub">Companies we have branded, designed and built software for.</p>
+          <h2 data-i18n="work.title">Selected work.</h2>
+          <p data-i18n="work.sub">Companies we have branded, designed and built software for.</p>
         </header>
-        <div class="pearl-anchor pearl-anchor--park pearl-anchor--top" data-hidden data-lines="0.15" data-amp="0.5"></div>
         <div class="work__list">
-          <article class="project project--scoutscapital" style="--i:0">
-            <div class="project__shade" aria-hidden="true"></div>
+          <article class="project" style="--tilt:-1.1deg">
             <div class="project__info">
               <h3 class="project__name">ScoutsCapital</h3>
               <p class="project__kicker" data-i18n="work.p1.kicker">Football performance platform</p>
               <p class="project__text" data-i18n="work.p1.text">Every grassroots match and training session becomes verified data that scouts and clubs actually see, across a mobile app and a web platform.</p>
               <p class="project__scope" data-i18n="work.scope">Brand identity, design and software</p>
-              <a class="project__link link-under" href="https://scoutscapital.com" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit</span> scoutscapital.com <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a class="project__link link-ink" href="https://scoutscapital.com" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit</span> scoutscapital.com <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
             <div class="project__media" aria-hidden="true">
-              <div class="project__screen"><img src="/assets/work/scoutscapital-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div>
-              <div class="project__phone"><img src="/assets/work/scoutscapital-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
+              <div class="proof"><div class="proof__screen"><img src="/assets/work/scoutscapital-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div></div>
+              <div class="proof proof--phone"><img src="/assets/work/scoutscapital-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
             </div>
           </article>
-          <article class="project project--opolabs" style="--i:1">
-            <div class="project__shade" aria-hidden="true"></div>
+          <article class="project" style="--tilt:.8deg">
             <div class="project__info">
               <h3 class="project__name">OpoLabs</h3>
               <p class="project__kicker" data-i18n="work.p2.kicker">AI exam preparation</p>
               <p class="project__text" data-i18n="work.p2.text">An adaptive study platform for Spain’s Guardia Civil and Policía Nacional exams: theory, psychometric tests, fitness, languages and interview, in one place.</p>
               <p class="project__scope" data-i18n="work.scope">Brand identity, design and software</p>
-              <a class="project__link link-under" href="https://opolabs.es" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit</span> opolabs.es <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a class="project__link link-ink" href="https://opolabs.es" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit</span> opolabs.es <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
             <div class="project__media" aria-hidden="true">
-              <div class="project__screen"><img src="/assets/work/opolabs-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div>
-              <div class="project__phone"><img src="/assets/work/opolabs-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
+              <div class="proof"><div class="proof__screen"><img src="/assets/work/opolabs-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div></div>
+              <div class="proof proof--phone"><img src="/assets/work/opolabs-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
             </div>
           </article>
-          <article class="project project--neuropredict" style="--i:2">
-            <div class="project__shade" aria-hidden="true"></div>
+          <article class="project" style="--tilt:-.6deg">
             <div class="project__info">
               <h3 class="project__name">Neuropredict</h3>
               <p class="project__kicker" data-i18n="work.p3.kicker">AI neuromarketing</p>
               <p class="project__text" data-i18n="work.p3.text">Predicts how audiences will react to ads, websites and social content before launch, with attention maps, emotion analysis and purchase intent.</p>
               <p class="project__scope" data-i18n="work.scope">Brand identity, design and software</p>
-              <a class="project__link link-under" href="https://www.neuropredict.eu" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit</span> neuropredict.eu <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a class="project__link link-ink" href="https://www.neuropredict.eu" target="_blank" rel="noopener"><span data-i18n="work.visit">Visit</span> neuropredict.eu <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
             <div class="project__media" aria-hidden="true">
-              <div class="project__screen"><img src="/assets/work/neuropredict-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div>
-              <div class="project__phone"><img src="/assets/work/neuropredict-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
+              <div class="proof"><div class="proof__screen"><img src="/assets/work/neuropredict-site.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async"></div></div>
+              <div class="proof proof--phone"><img src="/assets/work/neuropredict-phone.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div>
             </div>
           </article>
         </div>
-        <div class="pearl-anchor pearl-anchor--park" data-hidden data-lines="0.15" data-amp="0.5"></div>
       </div>
     </section>
 
     <!-- OUTSIDE / INSIDE ============================================ -->
+    <!-- The pearl turns into a cut one: the lustre outside, the layers of nacre inside. -->
     <section class="advantage" id="advantage">
       <div class="advantage__inner">
         <div class="adv-col adv-col--out">
@@ -181,10 +183,10 @@
           </ul>
         </div>
         <div class="adv-stage">
-          <div class="pearl-anchor" id="anchor-advantage" data-lines="0.38" data-amp="0.6"><span class="css-pearl css-pearl--digital"></span></div>
+          <div class="pearl-anchor" id="anchor-advantage" data-shadow><img class="anchor-img" src="/assets/pearls/pearl-inside.webp" alt="" width="900" height="900" loading="lazy"></div>
         </div>
         <div class="adv-col adv-col--in">
-          <h2 class="adv-title"><em data-i18n="adv.inTitle">Brilliant inside.</em></h2>
+          <h2 class="adv-title" data-i18n="adv.inTitle">Brilliant inside.</h2>
           <ul class="adv-list">
             <li data-i18n="adv.in1">Websites</li>
             <li data-i18n="adv.in2">Mobile apps</li>
@@ -196,11 +198,11 @@
     </section>
 
     <!-- SERVICES =================================================== -->
-    <section class="services is-ivory" id="services">
+    <section class="services" id="services">
       <div class="wrap services__grid">
         <header class="services__head">
-          <h2 data-split data-i18n="services.title">Three practices, one team.</h2>
-          <p data-reveal data-i18n="services.sub">For founders, growing businesses and premium lifestyle and property brands.</p>
+          <h2 data-i18n="services.title">Three practices, one team.</h2>
+          <p data-i18n="services.sub">For founders, growing businesses and premium lifestyle and property brands.</p>
         </header>
 
         <div class="services__list">
@@ -241,73 +243,73 @@
 
         <div class="services__stage" aria-hidden="true">
           <div class="services__sticky">
-            <div class="pearl-anchor" id="anchor-services" data-mobile-hidden data-lines="0.16" data-amp="0.5"><span class="css-pearl"></span></div>
+            <div class="pearl-anchor" id="anchor-services" data-mobile-hidden data-shadow></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PROCESS ==================================================== -->
-    <section class="process is-ivory" id="process">
-      <div class="process__pin">
-        <div class="process__track" id="process-track">
-          <div class="process__intro">
-            <h2 data-split data-i18n="process.title">Designed to be lean.</h2>
-            <p data-i18n="process.sub">A small senior team, a clear process and a carefully defined scope.</p>
-          </div>
+    <!-- The page's spine: a pencil line swings down through the steps and the pearl inks it
+         over as you scroll. Built in app.js from the positions of the step nodes. -->
+    <section class="process" id="process">
+      <div class="process__track" id="process-track">
+        <div class="process__intro">
+          <h2 data-i18n="process.title">Designed to be lean.</h2>
+          <p data-i18n="process.sub">A small senior team, a clear process and a carefully defined scope.</p>
+        </div>
 
-          <svg class="process__wave" id="process-wave" aria-hidden="true"><path class="process__wave-bg"/><path class="process__wave-fg"/></svg>
-          <div class="process__traveller pearl-anchor" id="anchor-process" data-lines="0.18" data-amp="0.5"><span class="css-pearl"></span></div>
+        <svg class="process__wave" id="process-wave" aria-hidden="true"><path class="pencil"/><path class="ink"/><path class="ink ink--echo"/></svg>
+        <div class="process__traveller pearl-anchor" id="anchor-process"></div>
 
-          <ol class="steps">
-            <li class="step"><span class="step__node"></span><div class="step__body"><h3 data-i18n="step1.title">Discover</h3><p data-i18n="step1.text">Goals, audience, brief and budget.</p></div></li>
-            <li class="step"><span class="step__node"></span><div class="step__body"><h3 data-i18n="step2.title">Define</h3><p data-i18n="step2.text">Proposal, scope and milestones.</p></div></li>
-            <li class="step"><span class="step__node"></span><div class="step__body"><h3 data-i18n="step3.title">Design</h3><p data-i18n="step3.text">Concepts, prototypes and review.</p></div></li>
-            <li class="step"><span class="step__node"></span><div class="step__body"><h3 data-i18n="step4.title">Build</h3><p data-i18n="step4.text">Development, content and integrations.</p></div></li>
-            <li class="step"><span class="step__node"></span><div class="step__body"><h3 data-i18n="step5.title">Launch</h3><p data-i18n="step5.text">Testing, deployment and handover.</p></div></li>
-            <li class="step"><span class="step__node"></span><div class="step__body"><h3 data-i18n="step6.title">Evolve</h3><p data-i18n="step6.text">Maintenance, iteration and growth.</p></div></li>
-          </ol>
+        <ol class="steps">
+          <li class="step"><span class="step__node"></span><div class="step__body"><span class="step__num">1</span><h3 data-i18n="step1.title">Discover</h3><p data-i18n="step1.text">Goals, audience, brief and budget.</p></div></li>
+          <li class="step"><span class="step__node"></span><div class="step__body"><span class="step__num">2</span><h3 data-i18n="step2.title">Define</h3><p data-i18n="step2.text">Proposal, scope and milestones.</p></div></li>
+          <li class="step"><span class="step__node"></span><div class="step__body"><span class="step__num">3</span><h3 data-i18n="step3.title">Design</h3><p data-i18n="step3.text">Concepts, prototypes and review.</p></div></li>
+          <li class="step"><span class="step__node"></span><div class="step__body"><span class="step__num">4</span><h3 data-i18n="step4.title">Build</h3><p data-i18n="step4.text">Development, content and integrations.</p></div></li>
+          <li class="step"><span class="step__node"></span><div class="step__body"><span class="step__num">5</span><h3 data-i18n="step5.title">Launch</h3><p data-i18n="step5.text">Testing, deployment and handover.</p></div></li>
+          <li class="step"><span class="step__node"></span><div class="step__body"><span class="step__num">6</span><h3 data-i18n="step6.title">Evolve</h3><p data-i18n="step6.text">Maintenance, iteration and growth.</p></div></li>
+        </ol>
 
-          <div class="process__outro">
-            <h3 data-i18n="process.outroTitle">Relationships, not just projects.</h3>
-            <p data-i18n="process.outroText">After launch we stay on as your creative and technical partner, with monthly support for design, product improvements and maintenance.</p>
-          </div>
+        <div class="process__outro">
+          <h3 data-i18n="process.outroTitle">Relationships, not just projects.</h3>
+          <p data-i18n="process.outroText">After launch we stay on as your creative and technical partner, with monthly support for design, product improvements and maintenance.</p>
         </div>
       </div>
     </section>
 
     <!-- FOUNDERS =================================================== -->
-    <section class="founders is-ivory" id="founders">
+    <section class="founders" id="founders">
       <div class="wrap founders__grid">
         <header class="founders__head">
-          <h2 data-split data-i18n="founders.title">Founder-led.</h2>
-          <p data-reveal data-i18n="founders.sub">Two disciplines, one standard. You work directly with the people doing the work.</p>
+          <h2 data-i18n="founders.title">Founder-led.</h2>
+          <p data-i18n="founders.sub">Two disciplines, one standard. You work directly with the people doing the work.</p>
         </header>
-        <article class="founder" data-reveal>
+        <article class="founder">
           <h3 class="founder__name">Maria</h3>
           <p class="founder__role" data-i18n="maria.role">Creative direction</p>
           <p class="founder__bio" data-i18n="maria.bio">Multidisciplinary designer across identity, websites, advertising, UI/UX and 3D visualisation. Leads the visual quality of every project.</p>
         </article>
-        <article class="founder" data-reveal>
+        <article class="founder">
           <h3 class="founder__name">Arthur</h3>
           <p class="founder__role" data-i18n="arthur.role">Technology and business</p>
           <p class="founder__bio" data-i18n="arthur.bio">Software builder with five years of experience and a background in neuromarketing. Leads engineering, delivery and strategy.</p>
         </article>
-        <div class="pearl-anchor pearl-anchor--park" id="anchor-founders" data-hidden data-lines="0.12" data-amp="0.4"></div>
       </div>
+      <div class="pearl-anchor pearl-anchor--park" data-hidden></div>
     </section>
 
     <!-- CONTACT ==================================================== -->
-    <section class="contact is-ivory" id="contact">
+    <section class="contact" id="contact">
       <div class="contact__panel" id="contact-panel">
         <div class="contact__head">
           <div class="contact__stage">
-            <div class="pearl-anchor" id="anchor-contact" data-lines="0.85" data-rings="0.7" data-amp="0.9"><span class="css-pearl"></span></div>
+            <div class="pearl-anchor" id="anchor-contact"><img class="anchor-img" src="/assets/pearls/pearl-akoya.webp" alt="" width="900" height="900" loading="lazy"></div>
           </div>
-          <h2 data-split data-i18n="contact.title">Made to be noticed. Built to matter.</h2>
+          <h2 data-i18n="contact.title">Made to be noticed. Built to matter.</h2>
           <p class="contact__lead" data-i18n="contact.lead">Tell us about your project. We will reply with a clear next step.</p>
           <a class="contact__email" href="mailto:arthur.fenoulhet@gmail.com">arthur.fenoulhet@gmail.com</a>
-          <a class="contact__call link-under" href="mailto:arthur.fenoulhet@gmail.com?subject=Call%20request" data-i18n-attr="href:contact.callHref"><span data-i18n="contact.call">Book a call</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="contact__call link-ink" href="mailto:arthur.fenoulhet@gmail.com?subject=Call%20request" data-i18n-attr="href:contact.callHref" data-i18n="contact.call">Book a call</a>
           <p class="contact__where" data-i18n="contact.where">Royan, France. Working worldwide in English, French and Spanish.</p>
         </div>
 
@@ -344,7 +346,7 @@
             <p class="field__err" id="f-msg-err" role="alert"></p>
           </div>
           <div class="form__end">
-            <button class="btn btn--pearl magnetic" type="submit"><span data-i18n="form.send">Send enquiry</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <button class="btn btn--light" type="submit" data-i18n="form.send">Send enquiry</button>
             <p class="form__status" id="form-status" role="status"></p>
           </div>
         </form>
@@ -352,7 +354,7 @@
     </section>
   </main>
 
-  <footer class="footer is-ivory">
+  <footer class="footer">
     <div class="footer__row">
       <p class="footer__brand">LaPerla <span class="brand__light">Creative</span></p>
       <ul class="footer__links">
@@ -367,7 +369,6 @@
   <script defer src="/assets/vendor/gsap-3.12.5.min.js"></script>
   <script defer src="/assets/vendor/ScrollTrigger-3.12.5.min.js"></script>
   <script defer src="/assets/vendor/lenis-1.1.13.min.js"></script>
-  <script defer src="/assets/js/scene.js?v=6"></script>
-  <script defer src="/assets/js/app.js?v=6"></script>
+  <script defer src="/assets/js/app.js?v=7"></script>
 </body>
 </html>
