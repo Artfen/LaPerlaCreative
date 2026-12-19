@@ -1,0 +1,25 @@
+---
+import SectionHead from './SectionHead.astro';
+import type { T } from '../i18n';
+interface Props { t: T }
+const { t } = Astro.props;
+const founders = [
+  { name: 'Maria', role: t('maria.role'), bio: t('maria.bio') },
+  { name: 'Arthur', role: t('arthur.role'), bio: t('arthur.bio') },
+  { name: 'Arnaud', role: t('arnaud.role'), bio: t('arnaud.bio') },
+];
+---
+<section id="founders" class="relative pt-[clamp(6rem,16vh,10rem)] pb-[clamp(6rem,16vh,10rem)]">
+  <div class="wrap grid max-w-none! grid-cols-12 gap-x-6 gap-y-[clamp(3.5rem,9vh,6rem)]">
+    <SectionHead class="col-span-12 lg:col-span-7" title={t('founders.title')} lead={t('founders.sub')} />
+    {founders.map((f, i) => (
+      <article class:list={['col-span-12 flex flex-col gap-2 border-b pb-6 lg:col-span-4 lg:first-of-type:col-start-1', i % 2 ? 'border-lapis' : 'border-ink/15']}>
+        <span class:list={['mb-6 size-2.5', i % 2 ? 'bg-lapis' : 'bg-ink/25']} aria-hidden="true"></span>
+        <h3 class="text-[clamp(2.2rem,1.3rem+2vw,3.6rem)] tracking-[-.04em]">{f.name}</h3>
+        <p class="mb-3 font-medium text-lapis">{f.role}</p>
+        <p class="max-w-[36em] text-ink/70">{f.bio}</p>
+      </article>
+    ))}
+  </div>
+  <div class="pearl-anchor pearl-anchor--park" data-hidden></div>
+</section>

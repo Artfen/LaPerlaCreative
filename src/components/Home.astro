@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import Statement from './Statement.astro';
+import Work from './Work.astro';
+import Advantage from './Advantage.astro';
+import Services from './Services.astro';
+import Process from './Process.astro';
+import Founders from './Founders.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import { useT, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Base lang={lang}>
+  <a class="fixed top-3 left-4 z-[110] -translate-y-[160%] bg-ink px-4 py-3 text-nacre no-underline transition-transform focus:translate-y-0" href="#main">{t('skip')}</a>
+
+  <!-- The pearl: one rendered object that travels the page from anchor to anchor (app.ts).
+       Each finish is its own Blender render; they cross-fade as the services change. -->
+  <div class="pearl" id="pearl" aria-hidden="true">
+    <span class="pearl__shadow"></span>
+    <img class="pearl__img pearl__img--akoya" src="/assets/pearls/pearl-akoya.webp" alt="" width="1400" height="1400" loading="lazy" decoding="async">
+    <img class="pearl__img pearl__img--tahiti" src="/assets/pearls/pearl-tahiti.webp" alt="" width="1400" height="1400" loading="lazy" decoding="async">
+    <img class="pearl__img pearl__img--seaglass" src="/assets/pearls/pearl-seaglass.webp" alt="" width="1400" height="1400" loading="lazy" decoding="async">
+    <img class="pearl__img pearl__img--inside" src="/assets/pearls/pearl-inside.webp" alt="" width="1400" height="1400" loading="lazy" decoding="async">
+  </div>
+
+  <Nav t={t} lang={lang} />
+  <main id="main" class="relative">
+    <Hero t={t} lang={lang} />
+    <Statement t={t} />
+    <Work t={t} />
+    <Advantage t={t} />
+    <Services t={t} />
+    <Process t={t} />
+    <Founders t={t} />
+    <Contact t={t} />
+  </main>
+  <Footer t={t} />
+</Base>
+
+<script>import '../scripts/app';</script>

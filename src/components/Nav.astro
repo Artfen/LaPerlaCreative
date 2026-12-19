@@ -1,0 +1,49 @@
+---
+import { LANGS, type Lang, type T } from '../i18n';
+interface Props { t: T; lang: Lang }
+const { t, lang } = Astro.props;
+const links = [
+  ['#work', t('nav.work')],
+  ['#services', t('nav.services')],
+  ['#process', t('nav.process')],
+  ['#founders', t('nav.founders')],
+] as const;
+---
+<header id="nav" class="nav fixed inset-x-0 top-0 z-50 flex h-16 items-center lg:h-20">
+  <div class="wrap relative flex max-w-none! items-center justify-between gap-8">
+    <a class="inline-flex items-center gap-2.5 no-underline" href="#top" aria-label={t('nav.brand')}>
+      <img class="size-5 rounded-full" src="/assets/icons/favicon-32.png" alt="" width="32" height="32">
+      <span class="text-lg leading-none font-semibold tracking-tight whitespace-nowrap lg:text-xl">LaPerla <span class="opacity-55">Creative</span></span>
+    </a>
+    <nav class="max-lg:hidden" aria-label={t('nav.label')}>
+      <ul class="flex gap-[clamp(1.4rem,2.6vw,2.6rem)]">
+        {links.map(([href, label]) => (
+          <li><a class="text-[.95rem] no-underline opacity-80 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100" href={href}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2 lg:gap-6">
+      <nav class="flex items-center gap-0.5 text-[.8rem] tracking-wide" aria-label={t('lang.label')}>
+        {(Object.keys(LANGS) as Lang[]).map((l) => (
+          <a class="inline-grid size-[30px] place-items-center no-underline opacity-70 transition-opacity hover:opacity-100 aria-[current=true]:opacity-100"
+            href={LANGS[l].path} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+        ))}
+      </nav>
+      <a class="btn min-h-11! px-5! text-sm! max-lg:hidden" href="#contact">{t('cta.start')}</a>
+      <button class="nav__burger group relative -mr-2.5 size-11 lg:hidden" aria-expanded="false" aria-controls="menu"
+        aria-label={t('nav.open')} data-label-open={t('nav.open')} data-label-close={t('nav.close')}>
+        <span class="absolute inset-x-[11px] top-[18px] h-[1.5px] bg-current transition-transform duration-500 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45"></span>
+        <span class="absolute inset-x-[11px] top-[25px] h-[1.5px] bg-current transition-transform duration-500 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="menu" class="fixed inset-0 z-45 flex items-end bg-lapis px-[clamp(22px,3.9vw,56px)] pt-24 pb-[9vh] text-nacre" data-dark hidden>
+  <ul class="grid gap-2">
+    {links.map(([href, label]) => (
+      <li><a class="text-[clamp(2.2rem,10vw,3.2rem)] leading-[1.1] font-semibold tracking-tight no-underline" href={href}>{label}</a></li>
+    ))}
+    <li class="mt-6"><a class="btn" href="#contact">{t('cta.start')}</a></li>
+  </ul>
+</div>

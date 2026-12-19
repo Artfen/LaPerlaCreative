@@ -1,0 +1,29 @@
+---
+import Notch from './Notch.astro';
+import type { T } from '../i18n';
+interface Props { t: T }
+const { t } = Astro.props;
+---
+<!-- An ink sheet signed with the wordmark at full width. -->
+<footer class="surface-ink text-nacre" data-dark>
+  <Notch class="-top-[23px] left-0 text-ink lg:-top-[33px]" />
+  <div class="wrap flex max-w-none! flex-col overflow-x-clip pt-[clamp(5rem,12vh,8rem)] pb-6">
+    <div class="flex flex-wrap justify-between gap-x-12 gap-y-8 text-[.95rem]">
+      <p class="max-w-[22em] text-nacre/70">{t('contact.where')}</p>
+      <ul class="grid gap-1">
+        <li><a class="text-nacre/70 no-underline transition-colors hover:text-nacre" href="#work">{t('nav.work')}</a></li>
+        <li><a class="text-nacre/70 no-underline transition-colors hover:text-nacre" href="#services">{t('nav.services')}</a></li>
+        <li><a class="text-nacre/70 no-underline transition-colors hover:text-nacre" href="#process">{t('nav.process')}</a></li>
+        <li><a class="text-nacre/70 no-underline transition-colors hover:text-nacre" href="#founders">{t('nav.founders')}</a></li>
+      </ul>
+      <a class="btn self-start" href="#contact">{t('cta.start')}</a>
+    </div>
+    <p class="mt-[clamp(5rem,16vh,11rem)] mb-12 text-[clamp(3rem,22vw,26rem)] leading-[.85] font-semibold tracking-[-.06em] whitespace-nowrap" aria-hidden="true">
+      LaPerla<span class="text-lapis">.</span>
+    </p>
+    <div class="flex flex-wrap justify-between gap-4 border-t border-nacre/15 pt-5 text-sm text-nacre/60">
+      <p>&copy; {new Date().getFullYear()} LaPerla Creative</p>
+      <a class="no-underline hover:text-nacre" href="mailto:arthur.fenoulhet@gmail.com">arthur.fenoulhet@gmail.com</a>
+    </div>
+  </div>
+</footer>

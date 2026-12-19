@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://laperla-creative.vercel.app/sitemap.xml

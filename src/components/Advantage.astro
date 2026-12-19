@@ -1,0 +1,31 @@
+---
+import Notch from './Notch.astro';
+import type { T } from '../i18n';
+interface Props { t: T }
+const { t } = Astro.props;
+const columns = [
+  { side: 'out', title: t('adv.outTitle'), items: [t('adv.out1'), t('adv.out2'), t('adv.out3')] },
+  { side: 'in', title: t('adv.inTitle'), items: [t('adv.in1'), t('adv.in2'), t('adv.in3')] },
+];
+---
+<!-- The pearl turns into a cut one: the lustre outside, the layers of nacre inside. -->
+<section id="advantage" class="advantage surface-ink text-nacre" data-dark>
+  <Notch class="-top-[23px] left-0 text-ink lg:-top-[33px]" />
+  <div class="relative mx-auto grid min-h-svh max-w-[1440px] grid-cols-2 content-center gap-x-5 gap-y-8 px-[clamp(22px,3.9vw,56px)] py-[clamp(4rem,10vh,6rem)] xl:h-svh xl:min-h-[640px] xl:grid-cols-[1fr_1.05fr_1fr] xl:grid-rows-[1fr_auto] xl:gap-x-8 xl:pt-[calc(5rem+5vh)] xl:pb-[7vh]">
+    <div class="relative col-span-2 row-start-1 aspect-square w-[min(64vw,38svh)] justify-self-center self-center xl:col-span-1 xl:col-start-2 xl:w-[min(100%,54vh)]">
+      <div class="pearl-anchor absolute! inset-[14%]" id="anchor-advantage">
+        <img class="anchor-img" src="/assets/pearls/pearl-inside.webp" alt="" width="1400" height="1400" loading="lazy">
+      </div>
+    </div>
+    {columns.map((c) => (
+      <div class:list={['grid gap-4 self-start xl:row-start-1 xl:gap-6 xl:self-center', `adv-col--${c.side}`,
+        c.side === 'out' ? 'col-start-1 xl:col-start-1' : 'col-start-2 justify-items-end text-right xl:col-start-3']}>
+        <h2 class="adv-title text-[clamp(1.5rem,6vw,2rem)] lg:text-[clamp(1.9rem,1.1rem+2.1vw,3.4rem)]">{c.title}</h2>
+        <ul class="grid gap-1.5">
+          {c.items.map((item) => <li class="text-[1.08rem] text-nacre/65 lg:text-[clamp(1.15rem,1rem+.5vw,1.5rem)]">{item}</li>)}
+        </ul>
+      </div>
+    ))}
+    <p class="adv-body col-span-full max-w-[40em] justify-self-center text-center text-[.95rem] text-nacre/65 lg:text-base">{t('adv.body')}</p>
+  </div>
+</section>

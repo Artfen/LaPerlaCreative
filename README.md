@@ -1,53 +1,98 @@
 # LaPerla Creative website
 
-A static site: no build step, no framework. From the repository root, run any static server:
+The site of a founder-led studio selling three practices, Design, Engineering and Strategy, in
+English, French and Spanish. Its job is to turn visitors into enquiries: show the work, explain the
+offer, make the one ask (start a project) easy.
+
+## Stack
+
+- **Astro 7** (static output) + **TypeScript** (strict). No UI framework: the interactive parts
+  (menu, contact form, scroll choreography) are plain TypeScript in `src/scripts/`.
+- **Tailwind CSS 4** through `@tailwindcss/vite`; design tokens in `@theme` (`src/styles/global.css`).
+- **GSAP 3 + ScrollTrigger** for the pinned and scrubbed sections, **Lenis** for smooth scrolling.
+- **@astrojs/sitemap** for the multilingual sitemap.
+- **pnpm**. TypeScript stays on 6.x: `astro check` does not support TypeScript 7 yet.
+
+## Commands
 
 ```
-python3 -m http.server 5173
+pnpm install
+pnpm dev                      # dev server, http://localhost:4321
+pnpm build                    # astro check (types) then static build to dist/
+pnpm preview                  # serve dist/, http://localhost:4321
+pnpm test                     # node --test on src/scripts/*.test.ts
 ```
 
-Then visit http://localhost:5173. Deployed on Vercel with framework preset "Other", no build command and the repository root as the output directory.
+Deployed on Vercel (framework preset Astro, `vercel.json` sets caching and security headers). The
+site address lives in `astro.config.mjs` (`SITE`): change it when the custom domain is live, along
+with `public/robots.txt`.
 
-## Languages
+## Art direction
 
-The site is in English (`/`), French (`/fr/`) and Spanish (`/es/`). `index.html` is the source: every translatable piece of text carries `data-i18n="key"`, and the French and Spanish strings live in `i18n/fr.json` and `i18n/es.json`. After changing `index.html` or a translation, rebuild the other languages:
+Creative, modern, clean, with a lot of space. Custom components only, no stock UI look: no
+uppercase tracked labels, no numbered eyebrows, no italics, no decorative gradients outside the hero.
 
-```
-node tools/i18n.mjs
-```
+**Colour blocks.** The page is a sequence of full-width solid blocks, each joined to the next by a
+soft wave notch (`Notch.astro`): lapis hero, ink figures, nacre work, ink Outside/Inside, lapis
+services, nacre process and founders, lapis contact, ink footer.
 
-This rewrites `fr/index.html` and `es/index.html` (never edit those by hand), the language tags in each page's `<head>`, the Google business data, `sitemap.xml` and `robots.txt`. It stops with an error if a translation is missing. The site address lives in one place at the top of `tools/i18n.mjs` (`SITE`); change it when the custom domain is live and run the script again.
+| Token | Hex | Use |
+|---|---|---|
+| `lapis` | `#2333D6` | brand blue: blocks, accents, buttons on light |
+| `lapis-deep` | `#1A27A8` | button hover, depth in the hero |
+| `ink` | `#0B0D17` | text on light, dark blocks, buttons on blue |
+| `nacre` | `#EFE9E1` | page background, text on dark |
+| `paper` | `#F8F5F0` | cards on nacre |
+| `rose` | `#E6C7BC` | hover of light buttons |
+| `error` / `error-on-dark` | `#B3261E` / `#FFC9BC` | form errors |
+
+Contrast: nacre on lapis is about 8:1, ink on nacre about 17:1. Muted text uses the section colour
+at 65–80% opacity, never lower on blue.
+
+**Hero.** Lapis running from deep blue on the left to near white on the right, under soft vertical
+bands (pure CSS, `#top::before` in `global.css`). The top stays deep so the light nav reads; on
+phones the gradient stops at mid blue because the title spans the full width. Title and buttons are
+left-aligned; the main button is ink.
+
+**Type.** Inter only, self-hosted (`public/assets/fonts`, latin and latin-ext, preloaded). Titles
+in semibold (600) with tight tracking (−0.035 to −0.05em); reading text regular. No bold display face.
+
+**Shapes.** Square corners everywhere (buttons, cards, markers). Small square markers and bottom
+rules, alternating grey and lapis, for figures and founder cards.
+
+**The pearl.** A 3D-rendered pearl (Blender) travels through the page from the Outside/Inside
+chapter onwards: it changes finish per service, rides the process line, and rests in the contact
+block. It never appears in the hero.
+
+**Motion.** Hero lines slide up on load; Outside/Inside is pinned; the process scrolls sideways on
+desktop (vertical on phones) with the pearl on a lapis line; everything respects reduced motion.
+
+## Languages and SEO
+
+English (`/`), French (`/fr/`), Spanish (`/es/`). Every string lives in `src/i18n/<lang>.json` under
+the same keys; components read them through `useT(lang)`, and a missing translation fails the build.
+Each language page gets its own title, description, canonical, hreflang alternates (with
+`x-default`), Open Graph locale and JSON-LD (`ProfessionalService`, founders) in
+`src/layouts/Base.astro`; `@astrojs/sitemap` writes the sitemap with the same alternates.
 
 ## Structure
 
-- `index.html`: all content and copy (English)
-- `assets/css/style.css`: design tokens (palette, type, spacing) at the top, then one block per section, then a phones block that simplifies the layout
-- `assets/js/app.js`: smooth scroll, the pearl's path through the page, the process line (a dotted guide traced over by hand-wobbled ink), the opening, and the services finishes
-- `assets/pearls/`: the pearl renders (Blender, Cycles), one per finish plus a cut-open one for Outside / Inside. Each is a 1400px transparent WebP with the pearl filling 71% of the width, centred at (0.499, 0.484); `app.js` and the `.anchor-img` rule rely on those numbers, so keep them if you re-render
-- `assets/work/`: screenshots of the client sites for Selected work (desktop page captures and phone captures, WebP)
-- `assets/og.jpg`: social sharing image; `assets/icons/`: home-screen and favicon images rendered from the pearl render
-- `404.html`: the page shown for broken links
-- `site.webmanifest`, `sitemap.xml`, `robots.txt`
+- `src/pages/`: one two-line page per language plus `404.astro`
+- `src/components/Home.astro`: the page, one component per section (`Hero`, `Statement`, `Work`,
+  `Advantage`, `Services`, `Process`, `Founders`, `Contact`), plus `Nav`, `Footer`, `SectionHead`
+  (title + lead) and `Notch` (the wave between blocks)
+- `src/styles/global.css`: tokens, the `surface-*` and `wrap` utilities, the hero background, and the
+  few pieces utilities cannot express (the pearl, the process layouts, form fields)
+- `src/scripts/app.ts`: smooth scroll, the pearl's path, the pinned chapter, the process, nav state
+- `src/scripts/form.ts`: contact form validation; it opens the visitor's email app
+- `public/assets/pearls/`: the pearl renders. Each is a 1400px transparent WebP with the pearl filling
+  71% of the width, centred at (0.499, 0.484); `app.ts` and `.anchor-img` rely on those numbers, so
+  keep them if you re-render
+- `public/assets/work/`: one 1440×900 WebP per project (first screen of the live site)
+- `public/assets/og.jpg`, `public/assets/icons/`, `public/assets/fonts/`
 
-Everything is self-hosted, so the page makes no third-party requests:
+## Layering
 
-- `assets/vendor/`: GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13
-- `assets/fonts/`: Newsreader (headlines) and Archivo (text and buttons), variable, latin subsets, from Google Fonts, SIL Open Font License
-- Icons: Phosphor (regular), inlined as an SVG sprite at the top of `index.html`
-
-`vercel.json` sets cache and security headers. CSS and JS are cached for a day, so when you change `style.css` or `app.js`, bump the `?v=` number on their tags in `index.html` so visitors get the new version straight away.
-
-## How the pearl moves
-
-The page opens on the dark sea with the pearl at macro scale, cropped by the screen; as you scroll it shrinks into the travelling pearl. A tide line turns the page pale for services, process and founders. The pearl is one fixed element (`#pearl`) holding the renders; in the services it takes a finish per practice (set with `data-finish` on each `.practice`: `akoya`, `tahiti`, `seaglass`), and in Outside / Inside it turns into the cut pearl.
-
-Each section places an invisible `.pearl-anchor`. The pearl blends between the anchor above and below the middle of the screen. Attributes on an anchor: `data-hidden` (the pearl dives away), `data-mobile-hidden`, `data-shadow` (a contact shadow, for anchors where the pearl rests on the paper).
-
-The process line is built from the step nodes' positions, traced twice (dotted pencil, then ink with a second fainter stroke) with a slow wobble baked into the path, and the ink is revealed up to the pearl as you scroll. Without JavaScript, the anchors show still renders instead.
-
-## Before launch
-
-- Enquiries and call requests go to arthur.fenoulhet@gmail.com (index.html, app.js, the `contact.callHref` translations and the structured data in `tools/i18n.mjs`).
-- The contact form opens the visitor's email app (mailto). Swap for a form endpoint (Formspree, Resend, a serverless function) to capture leads directly; see the TODO in `app.js`.
-- Make `og:image` an absolute URL once the domain is known.
-- Reduced motion, no-JavaScript and mobile layouts are handled.
+Section colours are painted on `::before` at z-index -1 (`surface-lapis`, `surface-ink`, …) so the
+fixed pearl (z-index 0) passes over them and under the text. Pinned sections pin their inner block,
+never the section itself: a pinned element becomes fixed and would paint its colour over the pearl.

@@ -1,0 +1,20 @@
+---
+import type { Lang, T } from '../i18n';
+interface Props { t: T; lang: Lang }
+const { t, lang } = Astro.props;
+// desktop: scales the headline per language so its longest line stays on one line (phones wrap)
+const fit = { en: 1, fr: 0.86, es: 0.92 }[lang];
+---
+<!-- A full lapis block: the promise and the one ask. Its story continues in the ink block below. -->
+<section id="top" class="surface-lapis flex min-h-[86svh] flex-col justify-center pt-24 pb-20 text-nacre lg:min-h-[max(88svh,640px)] lg:pb-28" data-dark>
+  <div class="wrap relative max-w-none!">
+    <h1 class="mb-10 text-[clamp(2.4rem,11vw,3.6rem)] leading-[1.08] tracking-[-.04em] lg:mb-14 lg:text-[calc(clamp(3rem,1rem+4.8vw,6.6rem)*var(--fit))]" style={`--fit:${fit}`}>
+      <span class="hero-line -mb-[.08em] block overflow-hidden pb-[.1em] lg:whitespace-nowrap"><span class="inline-block">{t('hero.line1')}</span></span>
+      <span class="hero-line -mb-[.08em] block overflow-hidden pb-[.1em] lg:whitespace-nowrap"><span class="inline-block">{t('hero.line2')}</span></span>
+    </h1>
+    <div class="hero-fade flex flex-wrap items-center gap-x-8 gap-y-5">
+      <a class="btn btn--ink max-sm:w-full" href="#contact">{t('cta.start')}</a>
+      <a class="link-line" href="#process">{t('hero.more')}</a>
+    </div>
+  </div>
+</section>

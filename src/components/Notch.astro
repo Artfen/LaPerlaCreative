@@ -1,0 +1,9 @@
+---
+// The soft step where one colour block rises into the next. Place and colour it from the caller:
+// position classes (e.g. "-top-[33px] left-0") and a text colour (it fills with currentColor).
+interface Props { class?: string }
+---
+<svg class:list={['pointer-events-none absolute h-6 w-[180px] lg:h-[34px] lg:w-[300px]', Astro.props.class]}
+  viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 34V0h170c45 0 70 34 130 34z" fill="currentColor" />
+</svg>

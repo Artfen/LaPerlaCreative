@@ -1,0 +1,10 @@
+---
+// The one way a section opens: the title, then the lead in the muted tone.
+// Colours come from the section (currentColor), so it works on nacre, lapis and ink alike.
+interface Props { title: string; lead?: string; class?: string }
+const { title, lead, class: className } = Astro.props;
+---
+<header class:list={['grid gap-5', className]}>
+  <h2 class="text-h2">{title}</h2>
+  {lead && <p class="max-w-[34em] text-lead opacity-75">{lead}</p>}
+</header>

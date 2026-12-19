@@ -1,0 +1,214 @@
+/* LaPerla Creative
+   Palette  nacre (the page), lapis (the blue blocks and every call to act), ink (text, the
+            outside/inside chapter and the footer), rose (the pearl's overtone: focus, selection).
+   Type     Inter throughout: semibold, tight tracking for titles; regular for reading.
+   Shape    Square cuts and hairlines; the pearl is the only round thing.
+   Layers   section colours at z-index -1 (`surface-*`), the travelling pearl at 0, content
+            above it in tree order, menu 45, nav 50. */
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(/assets/fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(/assets/fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --color-nacre: #EFE9E1;
+  --color-paper: #F8F5F0;
+  --color-ink: #0B0D17;
+  --color-lapis: #2333D6;
+  --color-lapis-deep: #1A27A8;
+  --color-rose: #E6C7BC;
+  --color-error: #B3261E;
+  --color-error-on-dark: #FFC9BC;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-lead: clamp(1.12rem, 1.02rem + .35vw, 1.3rem);
+  --text-h2: clamp(2.3rem, 1.4rem + 2.9vw, 4.4rem);
+  --text-h2--line-height: 1.02;
+
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+  --breakpoint-lg: 901px;
+  --breakpoint-xl: 1101px;
+}
+
+/* A section's colour, painted under the travelling pearl: surface-lapis, surface-ink, surface-paper. */
+@utility surface-* {
+  position: relative;
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: --value(--color-*); }
+}
+@utility wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(22px, 3.9vw, 56px); }
+
+@layer base {
+  html { background: var(--color-nacre); color: var(--color-ink); overflow-x: clip; -webkit-text-size-adjust: 100%; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body {
+    font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip;
+  }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-rose); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-lapis); outline-offset: 4px; }
+  [data-dark] :focus-visible { outline-color: var(--color-rose); }
+}
+
+@layer components {
+  /* Square-cut button: lapis on light pages, nacre on dark ones. */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 56px; padding: 0 1.7rem;
+    background: var(--color-lapis); color: var(--color-nacre);
+    font-weight: 600; font-size: .98rem; white-space: nowrap; text-decoration: none;
+    transition: background-color .3s, color .3s;
+    &:hover { background: var(--color-lapis-deep); }
+    &:active { transform: translateY(1px); }
+  }
+  [data-dark] .btn, .nav--dark .btn { background: var(--color-nacre); color: var(--color-ink); &:hover { background: var(--color-rose); } }
+  /* the ink button for the lapis hero */
+  .btn.btn--ink { background: var(--color-ink); color: var(--color-nacre); &:hover { background: #1E2236; } }
+
+  .link-line {
+    position: relative; display: inline-flex; align-items: center; gap: .45rem;
+    text-decoration: none; font-weight: 500; padding-block: .3rem;
+    &::after {
+      content: ""; position: absolute; inset: auto 0 0; height: 1px; background: currentColor; opacity: .4;
+      transform-origin: right; transition: transform .6s var(--ease-out-expo), opacity .3s;
+    }
+    &:hover::after { transform: scaleX(.12); opacity: .8; }
+  }
+
+  /* ------------------------------------------------------------ nav */
+  .nav { transition: color .4s, transform .7s var(--ease-out-expo), opacity .8s var(--ease-out-expo); }
+  .nav::before {
+    content: ""; position: absolute; inset: 0; background: rgb(239 233 225 / .86);
+    backdrop-filter: blur(14px); opacity: 0; transition: opacity .5s, background-color .4s;
+  }
+  .nav--scrolled::before { opacity: 1; }
+  .nav--dark { color: var(--color-nacre); }
+  .nav--dark::before { background: rgb(11 13 23 / .55); }
+  .nav--hidden { transform: translateY(-100%); }
+  .menu-open .nav { color: var(--color-nacre); }
+  .menu-open .nav::before { opacity: 0; }
+
+  /* ------------------------------------------------------------ the pearl */
+  /* One fixed object moved by app.ts from anchor to anchor. Every render is a square with the
+     pearl filling 71% of it, centred at (0.499, 0.484). */
+  .pearl { position: fixed; left: 0; top: 0; z-index: 0; width: 400px; height: 400px; pointer-events: none; transform-origin: 0 0; visibility: hidden; will-change: transform; }
+  .pearl.is-on { visibility: visible; }
+  .pearl__img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s var(--ease-out-expo); }
+  .pearl__img--akoya { opacity: 1; }
+  .pearl[data-finish="tahiti"] .pearl__img--tahiti, .pearl[data-finish="seaglass"] .pearl__img--seaglass { opacity: 1; }
+  .pearl__img--inside { transition: none; }
+  .pearl__shadow {
+    position: absolute; left: 21%; right: 21%; top: 80.6%; height: 6.5%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(11 13 23 / .4), rgb(11 13 23 / .12) 55%, transparent);
+    filter: blur(4px); opacity: 0;
+  }
+  .pearl-anchor { position: relative; }
+  .pearl-anchor--park { position: absolute; left: 50%; bottom: 4vh; width: 2px; height: 2px; pointer-events: none; }
+  /* still stand-ins, shown only when the script cannot run */
+  .anchor-img { display: none; position: absolute; left: -20.3%; top: -18.1%; width: 140.8%; max-width: none; height: auto; }
+  html:not(.js) .anchor-img { display: block; }
+  html:not(.js) .pearl { display: none; }
+
+  /* the opening hides the hero until it plays (released by app.ts, or by a timer) */
+  .js.is-loading .hero-line > * { transform: translate3d(0, 110%, 0); }
+  .js.is-loading .hero-fade, .js.is-loading .nav { opacity: 0; }
+
+  /* ------------------------------------------------------------ services */
+  .practice { opacity: .45; transition: opacity .8s var(--ease-out-expo); }
+  .practice.is-active { opacity: 1; }
+
+  /* ------------------------------------------------------------ process */
+  /* Phones: a vertical line, steps alternating sides. Desktop: the track is pinned and slides
+     sideways while the line runs through the steps (app.ts builds it from the node positions). */
+  .process__wave { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+  .process__guide { fill: none; stroke: rgb(11 13 23 / .3); stroke-width: 1; stroke-dasharray: 2 6; stroke-linecap: round; }
+  .process__line { fill: none; stroke: var(--color-lapis); stroke-width: 2; stroke-linecap: round; }
+  .process__traveller { position: absolute; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; pointer-events: none; }
+  /* under the travelling pearl, so the line it draws stays behind it (pinned, this block is
+     fixed and would otherwise paint over the pearl) */
+  .process__pin { position: relative; z-index: -1; }
+  .step { position: relative; min-height: 250px; }
+  .step:last-child { min-height: 110px; }
+  .step__node {
+    position: absolute; top: 18px; width: 12px; height: 12px; margin: -6px;
+    background: var(--color-nacre); border: 1.5px solid var(--color-lapis); transition: background-color .5s;
+  }
+  .step:nth-child(odd) .step__node { left: 14px; }
+  .step:nth-child(even) .step__node { right: 14px; }
+  .step.is-on .step__node { background: var(--color-lapis); }
+  .step__body { display: grid; gap: .35rem; }
+  .step:nth-child(odd) .step__body { padding-left: 52px; }
+  .step:nth-child(even) .step__body { padding-right: 52px; text-align: right; justify-items: end; }
+  .step h3 { transition: color .5s; }
+  .step:not(.is-on) h3 { color: rgb(11 13 23 / .42); }
+
+  @media (min-width: 901px) {
+    .process__pin { height: 100svh; min-height: 640px; overflow: hidden; }
+    .process__track { height: 100%; flex-direction: row; width: max-content; padding: 0; will-change: transform; }
+    .process__intro { flex: none; width: min(44vw, 38rem); padding: 0 0 0 clamp(22px, 3.9vw, 56px); justify-content: center; }
+    .steps { flex-direction: row; }
+    .step { flex: none; width: clamp(240px, 23vw, 340px); min-height: 0; }
+    .step:last-child { min-height: 0; }
+    .step:nth-child(odd) .step__node, .step:nth-child(even) .step__node { left: 50%; right: auto; }
+    .step:nth-child(odd) .step__node { top: 40%; }
+    .step:nth-child(even) .step__node { top: 62%; }
+    .step .step__body { position: absolute; left: 50%; width: 84%; transform: translateX(-50%); padding: 0; text-align: center; justify-items: center; }
+    .step:nth-child(odd) .step__body { bottom: calc(60% + 1.8rem); }
+    .step:nth-child(even) .step__body { top: calc(62% + 1.8rem); }
+    .process__outro { flex: none; width: min(46vw, 40rem); padding: 0 clamp(22px, 3.9vw, 56px) 0 6vw; justify-content: center; }
+  }
+
+  /* ------------------------------------------------------------ contact form (on lapis) */
+  .field-input {
+    width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgb(239 233 225 / .35);
+    color: var(--color-nacre); font: inherit; font-size: 1.05rem; padding: .5rem 0 .7rem; border-radius: 0;
+    transition: border-color .3s; resize: vertical;
+    &:focus { outline: none; border-bottom-color: var(--color-rose); }
+    &[aria-invalid="true"] { border-bottom-color: var(--color-error-on-dark); }
+  }
+  .chip {
+    position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem;
+    border: 1px solid rgb(239 233 225 / .35); font-size: .9rem; cursor: pointer; user-select: none;
+    transition: background-color .3s, border-color .3s, color .3s;
+    &:hover { border-color: rgb(239 233 225 / .7); }
+    & input { position: absolute; opacity: 0; pointer-events: none; }
+    &:has(input:checked) { background: var(--color-nacre); color: var(--color-lapis); border-color: var(--color-nacre); }
+    &:has(input:focus-visible) { outline: 2px solid var(--color-rose); outline-offset: 3px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .practice { opacity: 1; }
+}
+
+/* The hero: lapis running out to light, under soft vertical bands. The top stays deep so the
+   light nav reads; phones stop short of the light because the title spans the full width.
+   Unlayered so it beats the flat surface-lapis fill. */
+#top::before {
+  background:
+    linear-gradient(180deg, rgb(26 39 168 / .7), transparent 22%),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgb(255 255 255 / .09) 5px, transparent 8px, rgb(8 12 70 / .1) 11px, transparent 14px),
+    linear-gradient(160deg, #1A27A8, #2333D6 55%, #4A6CF0);
+}
+@media (min-width: 901px) {
+  #top::before {
+    background:
+      linear-gradient(180deg, rgb(26 39 168 / .75), transparent 20%),
+      repeating-linear-gradient(90deg, transparent 0 4px, rgb(255 255 255 / .1) 7px, transparent 10px, rgb(8 12 70 / .1) 14px, transparent 18px),
+      radial-gradient(80% 60% at 0% 50%, rgb(10 16 90 / .55), transparent 70%),
+      linear-gradient(90deg, #1A27A8 0%, #2333D6 42%, #4F7DF7 66%, #A9C6FF 84%, #EEF3FF 100%);
+  }
+}
