@@ -13,7 +13,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { initForm } from './form';
+import { initEmailCopy, initForm } from './form';
 
 const $ = <E extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<E>(s)!;
 const $$ = <E extends Element = HTMLElement>(s: string, el: ParentNode = document) => Array.from(el.querySelectorAll<E>(s));
@@ -27,6 +27,9 @@ const isNarrow = () => innerWidth <= 900;
 
 const form = document.querySelector<HTMLFormElement>('#contact-form');
 if (form) initForm(form);
+const emailLink = document.querySelector<HTMLAnchorElement>('#contact-email');
+const copyStatus = document.querySelector<HTMLElement>('#copy-status');
+if (emailLink && copyStatus) initEmailCopy(emailLink, copyStatus);
 
 gsap.registerPlugin(ScrollTrigger);
 // the mobile address bar showing or hiding must not re-measure every pinned section
@@ -82,8 +85,10 @@ function measure(a: Anchor, narrow: boolean): boolean {
     a.x = travel.vx; a.y = travel.vy; a.r = travel.r;
     return true;
   }
-  if (!a.el.getClientRects().length) return false;
-  const r = a.el.getBoundingClientRect();
+  const hiddenHere = a.mobileHidden && narrow;
+  if (!a.el.getClientRects().length && !hiddenHere) return false;
+  // a phone-hidden anchor is not laid out: its section stands in, so the pearl still dives away there
+  const r = (a.el.getClientRects().length ? a.el : a.el.closest('section')!).getBoundingClientRect();
   a.x = r.left + r.width / 2;
   a.y = r.top + r.height / 2;
   a.r = a.hidden || (a.mobileHidden && narrow) ? 0 : r.width / 2;
@@ -108,8 +113,9 @@ function sampleStage() {
   stage.x = lerp(A.x, B.x, t);
   stage.y = lerp(A.y, B.y, t);
   if (A.r > 0 && B.r > 0) stage.r = lerp(A.r, B.r, t) * (1 - 0.6 * arc);
-  else if (B.r === 0) stage.r = A.r * (1 - t) * (1 - t);
-  else stage.r = B.r * t * t;
+  // phones: the text column is the full width, so the pearl must be gone before it reaches any text
+  else if (B.r === 0) stage.r = A.r * (narrow ? Math.max(0, 1 - 2 * t) : 1 - t) ** 2;
+  else stage.r = B.r * (narrow ? Math.max(0, 2 * t - 1) : t) ** 2;
   stage.shadow = lerp(A.shadow, B.shadow, t) * (1 - arc);
   stage.inside = lerp(A.inside, B.inside, t) * (A.inside === B.inside ? 1 : 1 - arc);
 }
@@ -163,13 +169,19 @@ const travel = { on: false, x: 0, y: 0, vx: 0, vy: 0, r: 18, f: 0, wx: NaN, wy: 
 interface Wave { len: number; xs: Float32Array; ys: Float32Array; N: number; vertical: boolean; nodes: number[] }
 let wave: Wave | null = null;
 
-// The step nodes, relative to the track.
+// The step nodes, relative to the track, with the bottom of each step's text.
 function nodePoints() {
   const tr = track.getBoundingClientRect();
   return steps.map((s) => {
     const r = $('.step__node', s).getBoundingClientRect();
-    return { x: r.left + r.width / 2 - tr.left, y: r.top + r.height / 2 - tr.top };
+    const textBottom = $('.step__body', s).getBoundingClientRect().bottom - tr.top;
+    return { x: r.left + r.width / 2 - tr.left, y: r.top + r.height / 2 - tr.top, textBottom };
   });
+}
+
+// Phones: the line drops straight down past each step's text before it swings across, so it never crosses it.
+function verticalPoints(nodes: ReturnType<typeof nodePoints>) {
+  return nodes.flatMap((n, i) => (i < nodes.length - 1 ? [n, { x: n.x, y: n.textBottom + 16 }] : [n]));
 }
 
 // A smooth curve through the points, with tangents along the main axis so it leaves each node straight.
@@ -189,7 +201,7 @@ function buildWave() {
   const lead = vertical ? 70 : Math.min(160, innerWidth * 0.1);
   const first = nodes[0], end = nodes[nodes.length - 1];
   const pts = vertical
-    ? [{ x: first.x, y: first.y - lead }, ...nodes, { x: end.x, y: end.y + lead }]
+    ? [{ x: first.x, y: first.y - lead }, ...verticalPoints(nodes), { x: end.x, y: end.y + lead }]
     : [{ x: first.x - lead * 2, y: (first.y + nodes[1].y) / 2 }, ...nodes, { x: end.x + lead * 2, y: (end.y + nodes[nodes.length - 2].y) / 2 }];
   const W = vertical ? track.clientWidth : track.scrollWidth, H = vertical ? track.scrollHeight : track.clientHeight;
   waveSvg.setAttribute('width', String(W)); waveSvg.setAttribute('height', String(H));

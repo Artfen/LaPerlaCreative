@@ -1,5 +1,6 @@
-// The contact form opens the visitor's email app with the enquiry written out.
-// shortcut: no server endpoint, upgrade to a form service (Formspree, Resend) when leads need tracking.
+// The contact form posts the enquiry to FormSubmit, which forwards it to the studio's inbox:
+// mailto alone does nothing for visitors without a desktop email app.
+// shortcut: FormSubmit only forwards emails, upgrade to Formspree or Resend when leads need tracking.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -16,14 +17,35 @@ function showError(f: Field, ok: boolean) {
   f.el.setAttribute('aria-describedby', f.err.id);
 }
 
-export function buildMailto(form: HTMLFormElement): string {
-  const data = new FormData(form);
-  const needs = data.getAll('needs');
-  const lines = ['Name: ' + data.get('name'), 'Email: ' + data.get('email')];
-  if (needs.length) lines.push('Needs: ' + needs.join(', '));
-  lines.push('', String(data.get('message')));
-  const subject = form.dataset.subject + ' ' + data.get('name');
-  return `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+/** The fields FormSubmit receives: `email` becomes the reply-to, `_honey` traps bots. */
+export function buildPayload(data: FormData, subject: string): Record<string, string> {
+  const name = String(data.get('name') ?? '').trim();
+  return {
+    name,
+    email: String(data.get('email') ?? '').trim(),
+    needs: data.getAll('needs').join(', ') || '-',
+    message: String(data.get('message') ?? '').trim(),
+    _subject: `${subject} ${name}`,
+    _template: 'table',
+    _honey: String(data.get('_honey') ?? ''),
+  };
+}
+
+async function send(form: HTMLFormElement): Promise<boolean> {
+  const res = await fetch(`https://formsubmit.co/ajax/${form.dataset.email}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(buildPayload(new FormData(form), form.dataset.subject ?? '')),
+  }).catch(() => null);
+  if (!res?.ok) return false;
+  const json = await res.json().catch(() => ({}));
+  return String(json.success) === 'true';
+}
+
+function setStatus(status: HTMLElement, text: string, ok: boolean) {
+  status.textContent = text;
+  if (ok) status.dataset.ok = '';
+  else delete status.dataset.ok;
 }
 
 export function initForm(form: HTMLFormElement) {
@@ -37,14 +59,27 @@ export function initForm(form: HTMLFormElement) {
     field('f-msg', (v) => v.trim().length > 9, d.errMsg),
   ];
   const status = form.querySelector<HTMLElement>('#form-status')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 
   fields.forEach((f) => f.el.addEventListener('input', () => { if (f.test(f.el.value)) showError(f, true); }));
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const invalid = fields.filter((f) => { const ok = f.test(f.el.value); showError(f, ok); return !ok; });
-    if (invalid.length) { invalid[0].el.focus(); status.textContent = ''; delete status.dataset.ok; return; }
-    window.location.href = buildMailto(form);
-    status.textContent = d.ok ?? '';
-    status.dataset.ok = '';
+    if (invalid.length) { invalid[0].el.focus(); setStatus(status, '', false); return; }
+    button.disabled = true;
+    setStatus(status, d.sending ?? '', false);
+    const sent = await send(form);
+    button.disabled = false;
+    setStatus(status, (sent ? d.ok : d.error) ?? '', sent);
+    if (sent) form.reset();
+  });
+}
+
+/** Copies the address on click too: the mailto link does nothing without a desktop email app. */
+export function initEmailCopy(link: HTMLAnchorElement, status: HTMLElement) {
+  link.addEventListener('click', () => {
+    navigator.clipboard?.writeText(link.textContent!.trim())
+      .then(() => { status.textContent = status.dataset.copied ?? ''; })
+      .catch(() => {});
   });
 }

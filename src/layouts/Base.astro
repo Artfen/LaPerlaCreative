@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { LANGS, useT, type Lang } from '../i18n';
+import { LANGS, useT, type Key, type Lang } from '../i18n';
 
 interface Props { lang: Lang; noindex?: boolean; title?: string }
 const { lang, noindex = false, title } = Astro.props;
@@ -10,21 +10,60 @@ const url = (l: Lang) => site + LANGS[l].path;
 const pageTitle = title ?? t('meta.title');
 const ogImage = site + '/assets/og.jpg';
 
-const business = {
+const orgId = site + '/#organization';
+const practices = ['design', 'eng', 'strat'] as const;
+const items = [1, 2, 3, 4, 5] as const;
+const founders = [['Maria', 'maria'], ['Arthur', 'arthur'], ['Arnaud', 'arnaud']] as const;
+
+// One graph so search engines link the page, the site and the studio together.
+const schema = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'LaPerla Creative',
-  url: url(lang),
-  image: ogImage,
-  logo: site + '/assets/icons/icon-512.png',
-  description: t('meta.desc'),
-  inLanguage: lang,
-  address: { '@type': 'PostalAddress', addressLocality: 'Royan', addressCountry: 'FR' },
-  areaServed: 'Worldwide',
-  email: 'arthur.fenoulhet@gmail.com',
-  knowsLanguage: ['en', 'fr', 'es'],
-  knowsAbout: [t('design.name'), t('eng.name'), t('strat.name')],
-  founder: ['Maria', 'Arthur', 'Arnaud'].map((name) => ({ '@type': 'Person', name })),
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': orgId,
+      name: 'LaPerla Creative',
+      url: site + '/',
+      image: ogImage,
+      logo: { '@type': 'ImageObject', url: site + '/assets/icons/icon-512.png', width: 512, height: 512 },
+      description: t('meta.desc'),
+      slogan: t('meta.ogTitle').split('|')[1]?.trim(),
+      address: { '@type': 'PostalAddress', addressLocality: 'Royan', addressRegion: 'Charente-Maritime', addressCountry: 'FR' },
+      areaServed: [
+        { '@type': 'City', name: 'Royan' },
+        { '@type': 'AdministrativeArea', name: 'Charente-Maritime' },
+        { '@type': 'Country', name: 'France' },
+        'Worldwide',
+      ],
+      email: 'arthur.fenoulhet@gmail.com',
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'arthur.fenoulhet@gmail.com', availableLanguage: ['en', 'fr', 'es'] },
+      knowsLanguage: ['en', 'fr', 'es'],
+      knowsAbout: practices.flatMap((p) => items.map((i) => t(`${p}.i${i}` as Key))),
+      founder: founders.map(([name, key]) => ({ '@type': 'Person', name, jobTitle: t(`${key}.role` as Key), worksFor: { '@id': orgId } })),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: t('services.title'),
+        itemListElement: practices.map((p) => ({
+          '@type': 'OfferCatalog',
+          name: t(`${p}.name` as Key),
+          description: t(`${p}.line` as Key),
+          itemListElement: items.map((i) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t(`${p}.i${i}` as Key), provider: { '@id': orgId } } })),
+        })),
+      },
+    },
+    { '@type': 'WebSite', '@id': site + '/#website', url: site + '/', name: 'LaPerla Creative', publisher: { '@id': orgId }, inLanguage: ['en', 'fr', 'es'] },
+    {
+      '@type': 'WebPage',
+      '@id': url(lang) + '#webpage',
+      url: url(lang),
+      name: pageTitle,
+      description: t('meta.desc'),
+      inLanguage: lang,
+      isPartOf: { '@id': site + '/#website' },
+      about: { '@id': orgId },
+      primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 },
+    },
+  ],
 };
 ---
 <!doctype html>
@@ -35,8 +74,10 @@ const business = {
   <title>{pageTitle}</title>
   <meta name="description" content={t('meta.desc')}>
   <meta name="theme-color" content="#EFE9E1">
+  <meta name="author" content="LaPerla Creative">
   {noindex ? <meta name="robots" content="noindex"> : (
     <>
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
       <link rel="canonical" href={url(lang)}>
       {(Object.keys(LANGS) as Lang[]).map((l) => <link rel="alternate" hreflang={l} href={url(l)}>)}
       <link rel="alternate" hreflang="x-default" href={url('en')}>
@@ -46,10 +87,18 @@ const business = {
       <meta property="og:title" content={t('meta.ogTitle')}>
       <meta property="og:description" content={t('meta.ogDesc')}>
       <meta property="og:image" content={ogImage}>
+      <meta property="og:image:type" content="image/jpeg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content={t('meta.ogTitle')}>
       <meta property="og:locale" content={LANGS[lang].locale}>
       {(Object.keys(LANGS) as Lang[]).filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LANGS[l].locale}>)}
       <meta name="twitter:card" content="summary_large_image">
-      <script type="application/ld+json" set:html={JSON.stringify(business)} />
+      <meta name="twitter:title" content={t('meta.ogTitle')}>
+      <meta name="twitter:description" content={t('meta.ogDesc')}>
+      <meta name="twitter:image" content={ogImage}>
+      <meta name="twitter:image:alt" content={t('meta.ogTitle')}>
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     </>
   )}
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">

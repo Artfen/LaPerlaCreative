@@ -19,14 +19,17 @@ const needs = ['Brand identity', 'Website', 'Mobile app', 'Custom software', '3D
         </div>
       </div>
       <SectionHead class="mb-4" title={t('contact.title')} lead={t('contact.lead')} />
-      <a class="justify-self-start border-b border-nacre/35 pb-1 text-[clamp(1.25rem,.95rem+1vw,1.9rem)] font-medium tracking-tight no-underline transition-colors hover:border-rose" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <a class="justify-self-start border-b border-nacre/35 pb-1 text-[clamp(1.25rem,.95rem+1vw,1.9rem)] font-medium tracking-tight no-underline transition-colors hover:border-rose" id="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <p class="-mt-4 text-sm text-rose empty:hidden" id="copy-status" role="status" data-copied={t('contact.copied')}></p>
       <a class="link-line justify-self-start" href={t('contact.callHref')}>{t('contact.call')}</a>
       <p class="text-[.95rem] text-nacre/70">{t('contact.where')}</p>
     </div>
 
     <form id="contact-form" class="grid content-end gap-7" novalidate
       data-email={EMAIL} data-err-name={t('form.errName')} data-err-email={t('form.errEmail')}
-      data-err-msg={t('form.errMsg')} data-ok={t('form.ok')} data-subject={t('form.subject')}>
+      data-err-msg={t('form.errMsg')} data-ok={t('form.ok')} data-error={t('form.error')} data-sending={t('form.sending')} data-subject={t('form.subject')}>
+      <!-- honeypot: hidden from people, filled in by bots, so FormSubmit drops the message -->
+      <input class="hidden" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="grid gap-7 lg:grid-cols-2">
         <div class="grid gap-2">
           <label class="text-sm text-nacre/75" for="f-name">{t('form.name')}</label>
@@ -53,7 +56,7 @@ const needs = ['Brand identity', 'Website', 'Mobile app', 'Custom software', '3D
         <p class="text-sm text-error-on-dark empty:hidden" id="f-msg-err" role="alert"></p>
       </div>
       <div class="flex flex-wrap items-center gap-6 pt-1">
-        <button class="btn btn--ink max-lg:w-full" type="submit">{t('form.send')}</button>
+        <button class="btn btn--ink max-sm:w-full" type="submit">{t('form.send')}</button>
         <p class="max-w-[34em] text-[.95rem] text-nacre/80 data-ok:text-rose" id="form-status" role="status"></p>
       </div>
     </form>
