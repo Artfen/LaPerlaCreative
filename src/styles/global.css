@@ -194,11 +194,21 @@
   .practice { opacity: 1; }
 }
 
-/* The hero's lapis gets depth: light from the top right, deeper blue toward the ink below.
+/* The hero: lapis running out to light, under soft vertical bands. The top stays deep so the
+   light nav reads; phones stop short of the light because the title spans the full width.
    Unlayered so it beats the flat surface-lapis fill. */
 #top::before {
   background:
-    radial-gradient(70% 90% at 85% 0%, rgb(92 108 255 / .55), transparent 70%),
-    radial-gradient(60% 70% at 0% 100%, rgb(14 22 110 / .55), transparent 70%),
-    var(--color-lapis);
+    linear-gradient(180deg, rgb(26 39 168 / .7), transparent 22%),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgb(255 255 255 / .09) 5px, transparent 8px, rgb(8 12 70 / .1) 11px, transparent 14px),
+    linear-gradient(160deg, #1A27A8, #2333D6 55%, #4A6CF0);
+}
+@media (min-width: 901px) {
+  #top::before {
+    background:
+      linear-gradient(180deg, rgb(26 39 168 / .75), transparent 20%),
+      repeating-linear-gradient(90deg, transparent 0 4px, rgb(255 255 255 / .1) 7px, transparent 10px, rgb(8 12 70 / .1) 14px, transparent 18px),
+      radial-gradient(80% 60% at 0% 50%, rgb(10 16 90 / .55), transparent 70%),
+      linear-gradient(90deg, #1A27A8 0%, #2333D6 42%, #4F7DF7 66%, #A9C6FF 84%, #EEF3FF 100%);
+  }
 }
