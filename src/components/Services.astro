@@ -1,0 +1,40 @@
+---
+import Notch from './Notch.astro';
+import SectionHead from './SectionHead.astro';
+import type { Key, T } from '../i18n';
+interface Props { t: T }
+const { t } = Astro.props;
+// each practice gives the pearl its own finish while it is in focus
+const practices = [
+  { key: 'design', finish: 'akoya' },
+  { key: 'eng', finish: 'tahiti' },
+  { key: 'strat', finish: 'seaglass' },
+] as const;
+const items = [1, 2, 3, 4, 5];
+---
+<!-- The lapis band: the practice in focus reads in full, the others wait in the blue. -->
+<section id="services" class="surface-lapis text-nacre" data-dark>
+  <Notch class="-top-[23px] left-0 text-lapis lg:-top-[33px]" />
+  <div class="wrap grid max-w-none! grid-cols-12 gap-x-6 pt-[clamp(6rem,16vh,10rem)] pb-[clamp(4rem,10vh,7rem)]">
+    <SectionHead class="col-span-12 row-start-1 mb-[clamp(2rem,6vh,4rem)] lg:col-span-7" title={t('services.title')} lead={t('services.sub')} />
+    <div class="col-span-12 row-start-2 lg:col-span-6">
+      {practices.map((p) => (
+        <article class="practice flex flex-col justify-center gap-3 border-t border-nacre/20 py-10 max-lg:opacity-100 lg:min-h-[78vh] lg:gap-4 lg:border-0 lg:py-0" data-finish={p.finish}>
+          <h3 class="text-[clamp(2.4rem,11vw,3.4rem)] tracking-[-.04em] lg:text-[clamp(3rem,1.4rem+4.4vw,6.4rem)]">
+            {t(`${p.key}.name` as Key)}
+          </h3>
+          <p class="mb-2 max-w-[26ch] text-[1.15rem] leading-snug font-medium lg:mb-3 lg:text-[clamp(1.2rem,1rem+.5vw,1.5rem)]">{t(`${p.key}.line` as Key)}</p>
+          <ul class="grid gap-1.5">
+            {items.map((n) => <li class="flex items-center gap-3 text-nacre/75"><span class="size-1.5 bg-nacre/45" aria-hidden="true"></span>{t(`${p.key}.i${n}` as Key)}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <div class="relative col-span-6 col-start-7 row-start-2 max-lg:hidden" aria-hidden="true">
+      <div class="sticky top-[calc(50vh-min(14vw,21vh))] mx-auto aspect-square w-[min(28vw,42vh)]">
+        <div class="pearl-anchor absolute! inset-0" id="anchor-services" data-mobile-hidden data-shadow></div>
+      </div>
+    </div>
+  </div>
+  <Notch class="-bottom-[23px] right-0 rotate-180 text-lapis lg:-bottom-[33px]" />
+</section>

@@ -1,0 +1,39 @@
+---
+import SectionHead from './SectionHead.astro';
+import type { Key, T } from '../i18n';
+interface Props { t: T }
+const { t } = Astro.props;
+const steps = [1, 2, 3, 4, 5, 6];
+---
+<!-- Desktop: the section pins and the track slides sideways under a lapis line the pearl rides.
+     Phones: the same line, turned vertical. Built in app.ts from the step node positions. -->
+<section id="process" class="process relative">
+  <div class="process__pin">
+    <div id="process-track" class="process__track relative flex max-lg:flex-col max-lg:px-[clamp(22px,3.9vw,56px)] max-lg:pt-[clamp(6rem,14vh,8rem)] max-lg:pb-12">
+      <div class="process__intro flex flex-col max-lg:pb-16">
+        <SectionHead title={t('process.title')} lead={t('process.sub')} />
+      </div>
+
+      <svg id="process-wave" class="process__wave" aria-hidden="true"><path class="process__guide" /><path class="process__line" /></svg>
+      <div id="anchor-process" class="process__traveller pearl-anchor"></div>
+
+      <ol class="steps flex max-lg:flex-col">
+        {steps.map((n) => (
+          <li class="step">
+            <span class="step__node"></span>
+            <div class="step__body">
+              <span class="text-sm font-semibold text-lapis tabular-nums">0{n}</span>
+              <h3 class="text-[1.6rem] leading-[1.1] lg:text-[clamp(1.5rem,1rem+1.1vw,2.2rem)]">{t(`step${n}.title` as Key)}</h3>
+              <p class="max-w-[24ch] text-[.95rem] text-ink/70">{t(`step${n}.text` as Key)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="process__outro flex flex-col gap-5 max-lg:pt-10">
+        <h3 class="text-[clamp(1.9rem,1.1rem+1.8vw,3rem)]">{t('process.outroTitle')}</h3>
+        <p class="max-w-[38ch] text-ink/70">{t('process.outroText')}</p>
+      </div>
+    </div>
+  </div>
+</section>

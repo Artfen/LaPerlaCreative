@@ -1,0 +1,61 @@
+---
+import Notch from './Notch.astro';
+import SectionHead from './SectionHead.astro';
+import type { Key, T } from '../i18n';
+interface Props { t: T }
+const { t } = Astro.props;
+const EMAIL = 'arthur.fenoulhet@gmail.com';
+// values stay in English: they land in the studio's inbox, whatever the visitor's language
+const needs = ['Brand identity', 'Website', 'Mobile app', 'Custom software', '3D visualisation', 'Strategy'];
+---
+<!-- The lapis sheet: the pearl comes to rest on it, next to the one ask of the page. -->
+<section id="contact" class="surface-lapis text-nacre" data-dark>
+  <Notch class="-top-[23px] left-0 text-lapis lg:-top-[33px]" />
+  <div class="wrap grid max-w-none! gap-x-[clamp(2rem,7vw,8rem)] gap-y-14 pt-[clamp(6rem,16vh,10rem)] pb-[clamp(5rem,12vh,8rem)] lg:grid-cols-2">
+    <div class="grid content-start gap-6">
+      <div class="relative mb-1 aspect-square w-24 lg:mb-2.5 lg:w-[min(13vw,170px)]">
+        <div class="pearl-anchor absolute! inset-0" id="anchor-contact">
+          <img class="anchor-img" src="/assets/pearls/pearl-akoya.webp" alt="" width="1400" height="1400" loading="lazy">
+        </div>
+      </div>
+      <SectionHead class="mb-4" title={t('contact.title')} lead={t('contact.lead')} />
+      <a class="justify-self-start border-b border-nacre/35 pb-1 text-[clamp(1.25rem,.95rem+1vw,1.9rem)] font-medium tracking-tight no-underline transition-colors hover:border-rose" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <a class="link-line justify-self-start" href={t('contact.callHref')}>{t('contact.call')}</a>
+      <p class="text-[.95rem] text-nacre/70">{t('contact.where')}</p>
+    </div>
+
+    <form id="contact-form" class="grid content-end gap-7" novalidate
+      data-email={EMAIL} data-err-name={t('form.errName')} data-err-email={t('form.errEmail')}
+      data-err-msg={t('form.errMsg')} data-ok={t('form.ok')} data-subject={t('form.subject')}>
+      <div class="grid gap-7 lg:grid-cols-2">
+        <div class="grid gap-2">
+          <label class="text-sm text-nacre/75" for="f-name">{t('form.name')}</label>
+          <input class="field-input" id="f-name" name="name" type="text" autocomplete="name" required>
+          <p class="text-sm text-error-on-dark empty:hidden" id="f-name-err" role="alert"></p>
+        </div>
+        <div class="grid gap-2">
+          <label class="text-sm text-nacre/75" for="f-email">{t('form.email')}</label>
+          <input class="field-input" id="f-email" name="email" type="email" autocomplete="email" required>
+          <p class="text-sm text-error-on-dark empty:hidden" id="f-email-err" role="alert"></p>
+        </div>
+      </div>
+      <fieldset class="m-0 min-w-0 border-0 p-0">
+        <legend class="mb-3.5 text-sm text-nacre/75">{t('form.needs')}</legend>
+        <div class="flex flex-wrap gap-2">
+          {needs.map((value, i) => (
+            <label class="chip"><input type="checkbox" name="needs" value={value}><span>{t(`form.c${i + 1}` as Key)}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="grid gap-2">
+        <label class="text-sm text-nacre/75" for="f-msg">{t('form.details')}</label>
+        <textarea class="field-input" id="f-msg" name="message" rows="3" required></textarea>
+        <p class="text-sm text-error-on-dark empty:hidden" id="f-msg-err" role="alert"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 pt-1">
+        <button class="btn btn--ink max-lg:w-full" type="submit">{t('form.send')}</button>
+        <p class="max-w-[34em] text-[.95rem] text-nacre/80 data-ok:text-rose" id="form-status" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
